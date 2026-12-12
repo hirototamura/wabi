@@ -103,12 +103,26 @@ def hold_case_measurements(record, contract, *, control_period_s):
         return values
 
     stopped = summary.get("status") in EARLY_SUPPORT_FAILURES and elapsed <= end + WINDOW_EPS
+    support_complete = True
+    if contract["screening"]["hold_window"].get("require_continuous_target_support"):
+        # The release sample can precede solver loading of the support point.
+        # Float32 MJX timestamps can differ from an exact tick by a fraction of a microsecond.
+        support_complete = all(row.get("target_support_active") is True for row in prefix[1:]) and all(
+            math.isclose(b - a, control_period_s, rel_tol=0, abs_tol=1e-6)
+            for a, b in zip(times, times[1:]))
+        interruption = next((i for i, row in enumerate(prefix[1:], 1)
+                             if row.get("target_support_active") is False), None)
+        if interruption is not None:
+            prefix = prefix[:interruption + 1]
+            times = times[:interruption + 1]
+            elapsed = times[-1]
+            stopped = True
     if stopped:
         # The terminal sample observes a failed hold. At the end boundary,
         # use the last demonstrated stable sample rather than awarding a pass.
         proven = times[-2] if elapsed >= end - WINDOW_EPS and len(times) >= 2 else elapsed
         values["unsupported_vertex_hold_duration"] = max(0., min(duration, proven - start))
-    complete = times[-1] >= end - WINDOW_EPS and not stopped and (
+    complete = times[-1] >= end - WINDOW_EPS and not stopped and support_complete and (
         elapsed > end + WINDOW_EPS or summary.get("status") == "completed")
     if elapsed < start - WINDOW_EPS:
         return values

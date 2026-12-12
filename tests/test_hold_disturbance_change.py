@@ -22,7 +22,10 @@ def draft():
     change = next(r for r in history if (r["id"], r["revision"]) == (module["CHANGE"], module["REVISION"]))
     source = next(r for r in history if ref(r) == change["data"]["source_snapshot_ref"])
     assert module["build_request"](source) == change
-    assert change["data"]["approval_state"] == "pending_human_review"
+    assert change["data"]["approval_state"] == "human_reviewed"
+    decision = next(r for r in history if ref(r) == change["data"]["review_decision_ref"])
+    assert decision == module["build_decision"]()
+    assert decision["actor"]["type"] == "human"
     assert not any(ref(r) == change["data"]["preview_snapshot_ref"] for r in history)
     before = canonical_bytes(source)
     rows = module["build_preview"](history)
@@ -42,7 +45,8 @@ def draft():
 def trace(pulses, *, end, period, status="completed", angle=1., before_onset=None):
     rows = [{"time_s": step * period,
              "tilt_total_deg": 9. if before_onset is not None and step * period < before_onset - 1e-8 else angle,
-             "pivot_displacement_mm": 1.} for step in range(round(end / period) + 1)]
+             "pivot_displacement_mm": 1., "target_support_active": True}
+            for step in range(round(end / period) + 1)]
     return {"disturbances": pulses, "rows": rows,
             "summary": {"status": status, "simulated_duration_s": rows[-1]["time_s"]}}
 
@@ -86,7 +90,22 @@ def test_missing_or_incomplete_traces_cannot_establish_hold(draft):
     pulse = [contract["screening"]["hold_window"]["profiles"]["confirm-b"]]
     truncated = trace(pulse, end=5.7, period=period)
     gapped = trace(pulse, end=6., period=period)
-    del gapped["rows"][20:25]
-    for record in (truncated, gapped):
+    del gapped["rows"][20]
+    missing_contact = trace(pulse, end=6., period=period)
+    missing_contact["rows"][20].pop("target_support_active")
+    for record in (truncated, gapped, missing_contact):
         assert hold_case_measurements(record, contract, control_period_s=period)["unsupported_vertex_hold_duration"] is None
         assert evaluate_cube_records([record], draft)["search_status"] == "unjudged"
+
+
+@pytest.mark.parametrize(("tick", "expected"), [(100, 0.), (267, 1.005), (400, 2.985)])
+def test_complete_trial_with_a_single_support_interruption_fails(draft, tick, expected):
+    period = .015
+    contract = draft["contract"]
+    pulse = [contract["screening"]["hold_window"]["profiles"]["confirm-a"]]
+    record = trace(pulse, end=6., period=period)
+    record["rows"][tick]["target_support_active"] = False
+    measured = hold_case_measurements(record, contract, control_period_s=period)
+    assert measured["unsupported_vertex_hold_duration"] == pytest.approx(expected)
+    assert not measured["interval_complete"]
+    assert evaluate_cube_records([record], draft)["search_status"] == "fail"

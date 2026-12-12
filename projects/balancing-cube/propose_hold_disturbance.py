@@ -14,8 +14,9 @@ from refine_model import load_records
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = "balancing-cube"
-REVISION = "hold-disturbance-draft-20261129-2"
-PREVIOUS_DRAFT = "hold-disturbance-draft-20261129-1"
+REVISION = "hold-disturbance-reviewed-20261212-1"
+PREVIOUS_DRAFT = "hold-disturbance-draft-20261129-2"
+DECISION = "cube.review.hold-disturbance"
 SOURCE = "requirement-scoring-20261115-2"
 REVIEWED = "requirements-review-20261115-3"
 SNAPSHOT = "cube.simulation.snapshot"
@@ -33,9 +34,9 @@ RATIONALE = ("The estimated closed-loop time constant is about 1 s. Allow about 
 RATIONALE_JA = "想定する閉ループ時定数は約1 sであり、解放または外乱入力後の整定を約3時定数に当たる3 sで確認する。"
 
 
-def record(id, kind, data, *, owner="cube.system", links=()):
+def record(id, kind, data, *, owner="cube.system", links=(), actor=None):
     return make_record(project_id=PROJECT, id=id, revision=REVISION, kind=kind, product_node=owner,
-                       created_at="2026-11-29T03:05:23+00:00", actor={"type": "agent", "id": "codex"},
+                       created_at="2026-12-12T03:00:00+00:00", actor=actor or {"type": "agent", "id": "codex"},
                        data=data, links=list(links))
 
 
@@ -49,8 +50,9 @@ def build_request(source):
         raise ValueError("The source snapshot is missing a required confirmation profile")
     return record(CHANGE, "requirement_change_request", {
         "name": "Three-second balancing hold and required disturbance rejection",
-        "status": "proposed", "approval_state": "pending_human_review", "supersedes": ref(CHANGE, PREVIOUS_DRAFT),
+        "status": "reviewed", "approval_state": "human_reviewed", "supersedes": ref(CHANGE, PREVIOUS_DRAFT),
         "request_source": "Stakeholder change instruction on 2026-11-29 (Asia/Tokyo)",
+        "review_decision_ref": ref(DECISION, REVISION),
         "source_snapshot_ref": ref(source),
         "reviewed_requirements_snapshot_ref": ref(SNAPSHOT, REVIEWED),
         "affected_requirement_refs": [ref(id, REVIEWED) for id in sorted(AFFECTED)],
@@ -71,6 +73,18 @@ def build_request(source):
     })
 
 
+def build_decision():
+    reviewer = {"type": "human", "id": "hirototamura"}
+    return record(DECISION, "review_decision", {
+        "decision": "accepted", "reviewed_on": "2026-12-12", "reviewed_timezone": "Asia/Tokyo",
+        "reviewer": reviewer, "source_proposal_ref": ref(CHANGE, PREVIOUS_DRAFT),
+        "scope": ["three-second hold interval", "mandatory confirm-a and confirm-b disturbance trials",
+                  "3.00 s scheduled onset and 6.00 s scheduled simulation end"],
+        "authorization": "The stakeholder declared the requirements revision reviewed and authorized merging the three PRs.",
+        "physical_verified": False,
+    }, actor=reviewer)
+
+
 def build_preview(history):
     by_ref = {(r["id"], r["revision"]): r for r in history}
 
@@ -79,6 +93,9 @@ def build_preview(history):
 
     change = by_ref[CHANGE, REVISION]
     proposal = change["data"]
+    decision = resolve(proposal["review_decision_ref"])
+    if decision != build_decision():
+        raise ValueError("The reviewed requirements must resolve to the recorded human decision")
     source = resolve(proposal["source_snapshot_ref"])
     duration = proposal["proposed_interval_s"]
     context = source["data"]["context_refs"]
@@ -105,9 +122,8 @@ def build_preview(history):
             ja = data["translations"]["ja"]
             data["conditions"] = [CONDITION if "10 s" in s else s for s in data["conditions"]]
             ja["conditions"] = [CONDITION_JA if "10 s" in s else s for s in ja["conditions"]]
-            data.update(status="draft" if old["kind"] == "requirement" else "planned",
-                        approval_state="pending_human_review", physical_verified=None)
-            data.pop("review_decision_ref", None)
+            data.update(status="reviewed" if old["kind"] == "requirement" else "planned",
+                        approval_state="human_reviewed", physical_verified=None, review_decision_ref=ref(decision))
         if id in {"R-HOLD", "cube.verify.R-HOLD"}:
             data["acceptance_criteria"].update(value=duration,
                                                required_conditions=["unforced", "confirm-a", "confirm-b"])
@@ -118,11 +134,11 @@ def build_preview(history):
         if id == "R-HOLD":
             data.update(name="Vertex hold after release or disturbance onset", value=duration,
                         statement=proposal["proposed_statement"], rationale=RATIONALE,
-                        status_semantics="Proposed change; awaiting human requirement approval.")
+                        status_semantics="Human-reviewed requirement; hardware verification is tracked independently.")
             ja.update(name="解放または外乱入力後の頂点保持", statement=proposal["translations"]["ja"]["statement"],
                       rationale=RATIONALE_JA)
         if id == HOLD:
-            data.update(value=duration, rationale=RATIONALE, origin="proposed_human_design_decision",
+            data.update(value=duration, rationale=RATIONALE, origin="human_design_decision",
                         purpose="Hold duration measured from manual release or external torque onset.")
         preview.append(record(id, old["kind"], data, owner=old["product_node"], links=retarget(old["links"])))
 
@@ -130,7 +146,7 @@ def build_preview(history):
     contract_ref = ref(source["data"]["scoring_contract_ref"]["id"], REVISION)
     scoring = snapshot["contract"]["requirement_scoring"]
     scoring.update(ref=contract_ref, supersedes=source["data"]["scoring_contract_ref"],
-                   approval_state="pending_human_review", change_request_ref=ref(change))
+                   approval_state="human_reviewed", change_request_ref=ref(change), review_decision_ref=ref(decision))
     scoring.pop("authorization", None)
     for rule in scoring["rules"]:
         if rule["requirement_ref"]["id"] == "R-HOLD":
@@ -138,7 +154,7 @@ def build_preview(history):
     screening = snapshot["contract"]["screening"]
     screening.update(required_duration_s=duration,
                      hold_window={"profiles": proposal["disturbance_profiles"], "change_request_ref": ref(change),
-                                  "require_exact_control_tick": True})
+                                  "require_exact_control_tick": True, "require_continuous_target_support": True})
     for rule in screening["criteria"]:
         if rule["requirement_ref"]["id"] == "R-HOLD":
             rule["limit"] = duration
@@ -159,13 +175,14 @@ def build_preview(history):
     snapshot["mission"]["requirements"] = [revised_data.get(p["id"], p) for p in snapshot["mission"]["requirements"]]
     snapshot["operating_parameters"]["hold_interval_s"] = duration
     snapshot.update(supersedes=ref(source), source_snapshot_ref=ref(source), scoring_contract_ref=contract_ref,
-                    requirements_approval_state="pending_human_review", change_request_ref=ref(change),
-                    trial_scope="Proposed release and disturbance hold windows. Numerical development on corner 000; no hardware verification.")
+                    requirements_approval_state="human_reviewed", change_request_ref=ref(change),
+                    review_decision_ref=ref(decision),
+                    trial_scope="Reviewed release and disturbance hold windows. Numerical development on corner 000; no hardware verification.")
     snapshot["numerical_test_case_refs"] = {}
     for stage in ("exploration", "validation"):
         case = record("cube.test-case.hold-disturbance." + stage, "test_case", {
             "stage": stage, "snapshot_ref": ref(SNAPSHOT, REVISION), "change_request_ref": ref(change),
-            "approval_state": "pending_human_review", "execution_status": "not_run",
+            "approval_state": "human_reviewed", "execution_status": "not_run",
             "evaluation_contract_ref": contract_ref, "test_matrix": copy.deepcopy(plan[stage]),
             "evidence_scope": "numerical_development",
         }, owner="cube.verification")
@@ -188,7 +205,7 @@ def main():
     history = load_records(source)
     if args.record_request:
         baseline = next(r for r in history if (r["id"], r["revision"]) == (SNAPSHOT, SOURCE))
-        print(json.dumps(Store(source).import_records([build_request(baseline)]), indent=2))
+        print(json.dumps(Store(source).import_records([build_request(baseline), build_decision()]), indent=2))
         return
     target = args.preview_store.resolve()
     if target == source or source in target.parents:
