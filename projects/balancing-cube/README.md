@@ -5,6 +5,8 @@ One-Piece owns the versioned system model. Engineering Agents reads it, proposes
 The proposed three-second hold and disturbance verification is available for
 [review](../../docs/en/cube_hold_disturbance_change.md) / [改定案](../../docs/ja/cube_hold_disturbance_change.md).
 
+The [hardware BOM](../../docs/ja/cube_hardware_bom.md) is available as a draft in the project store. It includes 45 source BOM lines and the 28 November manufacturing input review.
+
 ## Current configuration roles, 21 October 2026
 
 Use the [configuration catalogue and BOM assessment](../../docs/en/cube_configuration_catalogue.md). CM-01 is the reviewed requirements view, CM-02 is the lower-face runnable default, CM-03 is historical multi-agent evidence, and CM-04 is the new fixed BOM reference. They are separate roles with exact revisions. The BOM assessment ran 34 simulations and no design iterations. The sections below retain the earlier migration/release history; their old defaults are not current selections.
