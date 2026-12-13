@@ -1,14 +1,17 @@
 from pathlib import Path
 
 import onepiece
+import onepiece.cli
 import onepiece.store
 import wabi_record
+import wabi_record.cli
 import wabi_record.store
 from wabi_record.cli import parser
 
 
 def test_legacy_imports_share_canonical_classes():
-    assert onepiece is wabi_record
+    assert onepiece.__version__ == wabi_record.__version__
+    assert onepiece.cli is wabi_record.cli
     assert onepiece.store is wabi_record.store
     assert onepiece.Store is wabi_record.Store
 
