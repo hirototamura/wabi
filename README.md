@@ -30,7 +30,7 @@ Use **ISO/IEC/IEEE 29148:2018 as the first requirements standard** and **ASD-STE
 | `spacex-se` | Design-build-test iteration, KDP trades, interface ownership, and test readiness | [SpaceX-style systems engineering](docs/engineering/spacex_se.md) |
 | `engineering-standards` | Requirements wording, traceability, evidence, and system-model exchange review | [Shared engineering standards](docs/engineering/standards.md) |
 
-The same names are available in the repository definitions for [Claude Code](.claude/agents/), [Codex](.codex/agents/), [Cursor](.cursor/agents/), and [GitHub Copilot](.github/agents/). Ask your tool to delegate to the named subagent from this checkout. For tools that use only `AGENTS.md`, ask the agent to apply the corresponding canonical guide.
+These repository subagents are available in [Claude Code](.claude/agents/) and [Codex](.codex/agents/). Ask either tool to delegate to the named subagent from this checkout.
 
 ## Install and run
 

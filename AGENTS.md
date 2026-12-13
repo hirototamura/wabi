@@ -2,7 +2,7 @@
 
 These instructions apply to every agent and human contributor, independent of tool or provider. Read [Engineering standards](docs/engineering/standards.md), [CORE](docs/en/CORE.md), [strategy](docs/en/strategy.md), [system model](docs/en/system_model.md), [NASA SE](docs/engineering/nasa_se.md), and [SpaceX-style SE](docs/engineering/spacex_se.md) before engineering changes. All entry points refer to these shared guides.
 
-For delegated engineering work, use `nasa-se` for lifecycle and verification planning, `spacex-se` for design-build-test iteration, and `engineering-standards` for standards and traceability review. See the [repository subagents](README.md#engineering-subagents) for tool-specific definitions.
+For delegated engineering work in Claude Code or Codex, use `nasa-se` for lifecycle and verification planning, `spacex-se` for design-build-test iteration, and `engineering-standards` for standards and traceability review. See the [repository subagents](README.md#engineering-subagents) for definitions.
 
 For BOM reconciliation, comparison, or registration, use the [BOM operations skill](.agents/skills/bom-operations/SKILL.md).
 
