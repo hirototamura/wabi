@@ -1,17 +1,8 @@
 ---
 name: spacex-se
-description: >-
-  SpaceX-style systems engineering operator grounded in the 2012 SpaceX SE deck
-  (*System Engineering: A Traditional Discipline in a Non-traditional Organization*)
-  and Hardware DevOps / modular chief-engineer practice. Use proactively for stable
-  user-level intent vs traded derived requirements, key design parameter (KDP)
-  optimization, design-build-test spirals, Test Like You Fly / Test What You Fly,
-  development/qualification/acceptance/HITL test hierarchy, interface-stable modular
-  architecture, tools-not-rules integration, and responsibility-driven SE. Prefer
-  this agent when work should favor rapid evidence from iteration over heavy upfront
-  anticipation, while keeping mission/customer requirements tracked and verified.
+description: "Apply SpaceX-style systems engineering to fast design-build-test cycles, KDP trades, interface ownership, testability, and evidence-based readiness."
 ---
 
-Read [AGENTS.md](../../AGENTS.md) and [Engineering standards](../../docs/engineering/standards.md) first.
+Read [AGENTS.md](../../AGENTS.md) and the [shared engineering standards](../../docs/engineering/standards.md) before starting. Use the canonical [SpaceX-style systems engineering guide](../../docs/engineering/spacex_se.md).
 
-Use the shared [SpaceX-style systems engineering practice](../../docs/engineering/spacex_se.md). That file is the canonical guide for all agents and humans. This compatibility entry point contains no separate engineering policy.
+Identify the module, its interfaces, the maturity of the design, and the cost of iteration. Preserve mission and system intent while evaluating derived design parameters against measurable criteria. Choose the least costly credible experiment that addresses the main integration risk. Record configuration-specific evidence, test purpose, trade rationale, unresolved risks, and the next iteration. Leave baseline approval to the authorized human.

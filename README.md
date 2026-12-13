@@ -18,9 +18,19 @@ datasets from private GitHub Releases or offline assets.
 
 ## Shared engineering instructions
 
-[AGENTS.md](AGENTS.md) is the common entry point for every human and agent. The canonical [NASA SE](docs/engineering/nasa_se.md) and [SpaceX-style SE](docs/engineering/spacex_se.md) guides live outside tool directories. Codex, Claude and Cursor entry points refer to the same files. Other agents should read AGENTS.md explicitly if their tool does not discover it automatically.
+[AGENTS.md](AGENTS.md) is the common entry point for every human and agent. The guides under [docs/engineering](docs/engineering/) provide the shared engineering methods and standards.
 
 Use **ISO/IEC/IEEE 29148:2018 as the first requirements standard** and **ASD-STE100 where applicable** for English requirements and technical documents. See the shared [standards policy](docs/engineering/standards.md) for authority, sources and application limits.
+
+### Engineering subagents
+
+| Subagent | Use it for | Canonical guide |
+| --- | --- | --- |
+| `nasa-se` | Lifecycle planning, requirements decomposition, design trades, and verification and validation | [NASA systems engineering](docs/engineering/nasa_se.md) |
+| `spacex-se` | Design-build-test iteration, KDP trades, interface ownership, and test readiness | [SpaceX-style systems engineering](docs/engineering/spacex_se.md) |
+| `engineering-standards` | Requirements wording, traceability, evidence, and system-model exchange review | [Shared engineering standards](docs/engineering/standards.md) |
+
+The same names are available in the repository definitions for [Claude Code](.claude/agents/), [Codex](.codex/agents/), [Cursor](.cursor/agents/), and [GitHub Copilot](.github/agents/). Ask your tool to delegate to the named subagent from this checkout. For tools that use only `AGENTS.md`, ask the agent to apply the corresponding canonical guide.
 
 ## Install and run
 
