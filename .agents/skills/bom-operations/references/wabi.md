@@ -1,17 +1,17 @@
-# Wabi のBOM登録と照会
+# Wabi BOM registration and lookup
 
-対象 checkout の `AGENTS.md` とプロジェクトの README を確認する。現行のレコードや `src/onepiece/cli.py` から Store の経路を確認する。Balancing Cube の実例は `docs/ja/cube_hardware_bom.md` と `docs/en/cube_configuration_catalogue.md` にある。checkout の配置や資料の版は作業時に確認する。
+Read the target checkout's `AGENTS.md` and project README. Check the existing records and `src/onepiece/cli.py` for the Store interface. For a concrete Balancing Cube example, see `docs/ja/cube_hardware_bom.md` and `docs/en/cube_configuration_catalogue.md` in Wabi. Find the actual checkout and source revisions when starting work.
 
-## 登録用データ
+## Prepare the record
 
-- `bill_of_materials` を既存の One-Piece レコード形式で作り、`project_id`、`product_node`、`id`、`revision` を付ける。Balancing Cube では `data.parts` に部品行、`data.sources` に資料とハッシュを格納する。`source`、`mass_sources`、`review` など既存のフィールドで採用値の根拠をたどれるようにする。
-- 同じ用途のBOMを改訂するときは、安定した `id` に新しい `revision` を付け、`derive` の参照先を元の `id` と `revision` で指定する。目的の異なる構成は別の `id` にする。Balancing Cube では実機向け `cube.bom.remrc.hardware` と数値評価用 `cube.bom.remrc` があり、後者は CM-04 の履歴参照に使われる。
-- 新規の登録案は `draft` とする。既存の入力レビューから構成全体の承認を推定しない。
-- レコードを既存 CLI の `import` または `Store.import_records` で取り込む。Store が生成した `store/commits/` 内の `records.json` と `manifest.json` を版管理する。SQLite 索引は Store が再構築する。原本や証拠ファイルの保存はリポジトリの方針に従う。
+- Create a `bill_of_materials` record using the existing One-Piece envelope. Specify `project_id`, `product_node`, `id`, and `revision`. The Balancing Cube record stores part rows in `data.parts` and source files and hashes in `data.sources`. Use the existing `source`, `mass_sources`, and `review` fields to trace adopted values.
+- For a revision of the same BOM, retain its stable `id`, assign a new `revision`, and link to the original `id` and `revision` with `derive`. Use a distinct `id` for a configuration with a separate purpose. In Balancing Cube, `cube.bom.remrc.hardware` identifies the hardware BOM and `cube.bom.remrc` identifies the historical numerical reference used by CM-04.
+- Mark a proposed registration `draft`. Apply existing input-review approvals only to the inputs they cover.
+- Use the existing CLI `import` command or `Store.import_records`. Track the resulting `records.json` and `manifest.json` under `store/commits/`. The Store rebuilds its SQLite index locally. Follow repository policy for source workbooks and evidence objects.
 
-## コマンド例
+## Import and read back a revision
 
-リポジトリのルートで、`bom_json` と `bom_revision` に取り込みファイルのパスと確認対象の版を設定する。以下は Balancing Cube の実機向けBOMを登録する場合の例。
+Run from the repository root. Set `bom_json` to the import file path and `bom_revision` to the revision to retrieve. This example targets the Balancing Cube hardware BOM.
 
 ```sh
 PYTHONPATH=src python -m onepiece --store projects/balancing-cube/store import "$bom_json"
@@ -32,8 +32,8 @@ for part in bom["data"]["parts"]:
 PY
 ```
 
-Store を開くとロックや索引が作られることがある。checkout に書き込めない場合は、対象の JSON を直接確認するか、書き込み可能な場所に Store のコピーを作る。
+Opening a Store may create a lock or index. For a read-only checkout, inspect the tracked JSON directly or copy the Store to a writable temporary directory.
 
-## 取り込み後の確認
+## Verify the import
 
-取り込んだ版の読み戻し、再取り込み時の重複防止、改訂元や関連構成の参照解決を確認する。リポジトリが指定するテストも実行する。`onepiece check` が過去の証拠オブジェクトの欠損で止まった場合、変更前にも同じエラーが出るか照合し、必要な参照を含めた一時 Store でBOMの整合性を確認する。全体監査の状態とBOM単体の検証結果を報告する。
+Read back the exact revision, check that reimporting the same record creates no duplicate, and resolve references to earlier revisions and related configurations. Run the repository's required tests. If `onepiece check` stops at a missing historical evidence object, compare against the original checkout and verify the BOM in a temporary Store that includes the records it references. Report the project-wide check and the BOM-specific result separately.
