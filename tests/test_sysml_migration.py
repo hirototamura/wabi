@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from onepiece.model import canonical_bytes
+from wabi_record.model import canonical_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 SPIKE = ROOT / 'projects/balancing-cube/sysml_migration'

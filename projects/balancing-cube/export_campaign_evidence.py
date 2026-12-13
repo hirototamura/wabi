@@ -9,10 +9,10 @@ import subprocess
 import tempfile
 import zipfile
 
-from onepiece.model import canonical_bytes
-from onepiece.store import MAX_BUNDLE_BYTES, MAX_BUNDLE_ENTRIES, _bundle_compression, file_sha256
+from wabi_record.model import canonical_bytes
+from wabi_record.store import MAX_BUNDLE_BYTES, MAX_BUNDLE_ENTRIES, _bundle_compression, file_sha256
 
-from onepiece import Store
+from wabi_record import Store
 
 
 def export(output: Path, run_ids: set[str]) -> dict:
@@ -36,7 +36,7 @@ def export(output: Path, run_ids: set[str]) -> dict:
             commits.add(path.parent.name)
     if discovered != run_ids:
         raise ValueError("Missing requested run IDs: " + ", ".join(sorted(run_ids - discovered)))
-    with tempfile.TemporaryDirectory(prefix="onepiece-campaign-publication-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="wabi_record-campaign-publication-") as temporary:
         target = Path(temporary)
         for commit in sorted(commits):
             shutil.copytree(source / "commits" / commit, target / "commits" / commit)
@@ -58,7 +58,7 @@ def export(output: Path, run_ids: set[str]) -> dict:
         integrity = store.check("balancing-cube")
         if not integrity["ok"]:
             raise ValueError("Publication store failed integrity checks: " + "; ".join(integrity["errors"]))
-        # Each pack is a normal, bounded One-Piece bundle. Its references resolve
+        # Each pack is a normal, bounded Wabi Record bundle. Its references resolve
         # against the Git metadata checkout; no ZIP guard or reference rule changes.
         batches, batch, objects, size = [], [], set(), 0
         for record in original_records:
@@ -98,7 +98,7 @@ def export(output: Path, run_ids: set[str]) -> dict:
                         compression = _bundle_compression(iter(lambda: stream.read(1024 * 1024), b""))
                     archive.write(obj, "objects/" + sha, compress_type=compression)
                 if len(archive.infolist()) > MAX_BUNDLE_ENTRIES or sum(i.file_size for i in archive.infolist()) > MAX_BUNDLE_BYTES:
-                    raise ValueError("Pack exceeds One-Piece ZIP limits")
+                    raise ValueError("Pack exceeds Wabi Record ZIP limits")
             sha = file_sha256(path)
             restored.import_bundle(path, expected_sha256=sha)
             packs.append({"filename": path.name, "sha256": sha, "size_bytes": path.stat().st_size, "records": len(batch)})

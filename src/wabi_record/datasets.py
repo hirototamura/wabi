@@ -236,7 +236,7 @@ def _archive(dataset: dict, cache: Path, assets_dir: Path | None) -> Path:
 def _install_file(source: Path, target: Path) -> None:
     """Publish a complete file atomically, without replacing an existing target."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, name = tempfile.mkstemp(prefix=".onepiece-restore-", dir=target.parent)
+    descriptor, name = tempfile.mkstemp(prefix=".wabi_record-restore-", dir=target.parent)
     temporary = Path(name)
     try:
         with os.fdopen(descriptor, "wb") as dst, source.open("rb") as src:

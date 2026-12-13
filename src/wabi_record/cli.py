@@ -13,9 +13,16 @@ from .model import RecordError, canonical_bytes
 from .store import Store
 
 
+def _preferred_path(current: Path, legacy: Path) -> Path:
+    if not current.exists() and legacy.exists():
+        return legacy
+    return current
+
+
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="onepiece", description="Versioned system model and engineering evidence")
-    p.add_argument("--store", default=".onepiece", help="local JSON record store (default .onepiece)")
+    p = argparse.ArgumentParser(prog="wabi_record", description="Versioned system model and engineering evidence")
+    p.add_argument("--store", default=_preferred_path(Path(".wabi_record"), Path(".onepiece")),
+                   help="local JSON record store (default .wabi_record, or an existing .onepiece store)")
     sub = p.add_subparsers(dest="command", required=True)
     imp = sub.add_parser("import", help="atomically import records or a SHA-256-checked ZIP bundle")
     imp.add_argument("source", type=Path)
@@ -72,7 +79,9 @@ def parser() -> argparse.ArgumentParser:
         ds.add_argument("--id", action="append", required=operation == "fetch", dest="ids")
         ds.add_argument("--destination", type=Path, required=True)
         if operation == "fetch":
-            ds.add_argument("--cache", type=Path, default=Path.home() / ".cache/onepiece/datasets")
+            cache_root = Path.home() / ".cache"
+            ds.add_argument("--cache", type=Path,
+                            default=_preferred_path(cache_root / "wabi_record/datasets", cache_root / "onepiece/datasets"))
             ds.add_argument("--assets-dir", type=Path, help="read already-downloaded assets for offline restoration")
             ds.add_argument("--path", dest="path_prefix", help="restore only this logical path or directory prefix")
     baseline = sub.add_parser("baseline", help="record a separate, explicit human configuration-baseline action")

@@ -7,8 +7,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from onepiece.model import digest, make_record, ref
-from onepiece.store import Store
+from wabi_record.model import digest, make_record, ref
+from wabi_record.store import Store
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_REVISION = "reviewed-20261019-1"

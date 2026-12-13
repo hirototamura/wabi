@@ -52,15 +52,15 @@ def build_explorer(store: Store, output: str | Path, *, project_id: str = "balan
         "model_sha256": digest(model), "snapshot_sha256": digest(snapshot),
         "record_set_sha256": digest(sorted(all_records, key=lambda r: (r["id"], r["revision"]))),
         "record_count": len(all_records),
-        "projection_source": "canonical One-Piece JSON; generated browser copies are not authoritative",
+        "projection_source": "canonical Wabi Record JSON; generated browser copies are not authoritative",
         "proposal_scope": "Browser-local drafts and exports; no canonical writes or automatic approval",
-        "sysml_scope": "One-Piece annotation/Dependency profile; use onepiece sysml for the standard API boundary",
+        "sysml_scope": "Wabi Record annotation/Dependency profile; use wabi_record sysml for the standard API boundary",
         "prototype_source": {"repository": "requirements-explorer-site (local prototype)",
                              "commit": "d5bcc0c70be1f7b190fbe8368c90e5eec4ac75bf"},
         "comparison_sources": [],
     }
     if bundled_comparisons and not engineering_agents_root:
-        examples = json.loads(files("onepiece").joinpath("explorer_assets/comparison_scenarios.json").read_text())
+        examples = json.loads(files("wabi_record").joinpath("explorer_assets/comparison_scenarios.json").read_text())
         for key in ("eclss", "scrubber"):
             projection[key] = examples[key]
         provenance["comparison_sources"] = examples["comparison_sources"]
@@ -77,7 +77,7 @@ def build_explorer(store: Store, output: str | Path, *, project_id: str = "balan
             raw = source.read_bytes()
             projection[key] = {"scenario": yaml.safe_load(raw), "source": f"engineering_agents/src/scenario/{name}/scenario.yaml",
                                "formal_requirement_count": 0,
-                               "scope_note": "Scenario contract; not a reviewed One-Piece requirement baseline."}
+                               "scope_note": "Scenario contract; not a reviewed Wabi Record requirement baseline."}
             provenance["comparison_sources"].append({"path": projection[key]["source"],
                                                      "sha256": hashlib.sha256(raw).hexdigest()})
             if key == "eclss":
@@ -91,7 +91,7 @@ def build_explorer(store: Store, output: str | Path, *, project_id: str = "balan
         "data/design-claims.json": canonical_bytes(project_claims(records, projection)) + b"\n",
         "provenance.json": canonical_bytes(provenance) + b"\n",
     }
-    assets = files("onepiece").joinpath("explorer_assets")
+    assets = files("wabi_record").joinpath("explorer_assets")
     for name in ("index.html", "app.js", "styles.css"):
         payloads[name] = assets.joinpath(name).read_bytes()
     draft = json.loads(assets.joinpath("architecture_draft.json").read_bytes())

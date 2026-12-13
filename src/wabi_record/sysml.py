@@ -31,7 +31,7 @@ def identified(value: str) -> dict:
 
 @lru_cache(maxsize=1)
 def openapi() -> dict:
-    root = files("onepiece").joinpath(VENDOR)
+    root = files("wabi_record").joinpath(VENDOR)
     manifest = json.loads(root.joinpath("sources.json").read_text())
     for document in manifest["documents"]:
         raw = root.joinpath(document["file"]).read_bytes()
@@ -175,9 +175,9 @@ def export_view(store, project_id: str) -> dict:
 
 def records_from_view(view: dict) -> list[dict]:
     if not isinstance(view, dict) or set(view) != {"profile", "standard", "project", "branch", "commit", "elements", "commit_request"}:
-        raise RecordError("Malformed One-Piece API exchange envelope")
+        raise RecordError("Malformed Wabi Record API exchange envelope")
     if view.get("profile") != PROFILE or view.get("standard") != STANDARD:
-        raise RecordError("Unsupported exchange profile; arbitrary SysML models are not One-Piece records")
+        raise RecordError("Unsupported exchange profile; arbitrary SysML models are not Wabi Record records")
     if not isinstance(view["elements"], list):
         raise RecordError("Exchange elements must be an array")
     for name, key in [("Project", "project"), ("Commit", "commit"), ("Branch", "branch")]:
@@ -190,7 +190,7 @@ def records_from_view(view: dict) -> list[dict]:
         if payload["@type"] == "Comment":
             records.append(validate_record(json.loads(payload["body"])))
     if not records:
-        raise RecordError("Exchange has no One-Piece record annotations")
+        raise RecordError("Exchange has no Wabi Record record annotations")
     expected = project_view(view["project"]["name"], records)
     expected["commit_request"] = commit_request(expected)
     # Check exact graph, IDs, metadata, source revision links and POST payload.

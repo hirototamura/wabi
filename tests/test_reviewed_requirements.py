@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from onepiece import IntegrityError, Store, make_record, ref
-from onepiece.model import canonical_bytes, digest
+from wabi_record import IntegrityError, Store, make_record, ref
+from wabi_record.model import canonical_bytes, digest
 
 ROOT=Path(__file__).resolve().parents[1]
 

@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from onepiece import Store
-from onepiece._explorer_projection import project_model
-from onepiece.model import canonical_bytes
-from onepiece.store import current_records
+from wabi_record import Store
+from wabi_record._explorer_projection import project_model
+from wabi_record.model import canonical_bytes
+from wabi_record.store import current_records
 
 ROOT = Path(__file__).resolve().parents[1]
 

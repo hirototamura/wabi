@@ -1,4 +1,4 @@
-"""Browser projection of exact One-Piece model revisions; never writes canonical records."""
+"""Browser projection of exact Wabi Record model revisions; never writes canonical records."""
 from __future__ import annotations
 
 from typing import Any

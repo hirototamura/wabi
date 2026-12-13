@@ -5,7 +5,7 @@
 `PYTHONPATH=src python projects/balancing-cube/adopt_requirement_scoring.py` で
 このチェックアウトのCubeストアへ取り込む。同じ内容の再実行は冪等となる。
 
-`onepiece.scoring.evaluate_requirements(contract, measurements, domain=...)` は、
+`wabi_record.scoring.evaluate_requirements(contract, measurements, domain=...)` は、
 要求の厳密な版、測定値、限界値、単位、合否、不足量を返す。
 証拠領域は `hardware` または `simulation`。渡す測定値の出典・妥当性は呼出側が担い、
 この計算自体は実機試験や設計採用を行わない。シミュレーションでは宣言した4要求の代理評価だけを判定し、
@@ -25,7 +25,7 @@
 重み、KDPの値への加点、余裕への加点、追加の回復目標は使わない。
 ミッション・反復試験と、その子の性能判定を重複して加算しない。
 
-`onepiece.cube_scoring.evaluate_cube_records(records, snapshot)` は、解放時から最初の10秒を評価する。
+`wabi_record.cube_scoring.evaluate_cube_records(records, snapshot)` は、解放時から最初の10秒を評価する。
 最大値は既存の軌跡サンプルを使う。RMSは傾斜の二乗を台形積分し、10秒の端点を補間する。
 従来の最後の1秒のサンプルRMSとは区別する。欠測・非有限値・時刻の逆転・間隔の欠落では合格を出さない。
 途中停止でも保持時間や観測済み最大値の不足量は返すが、全区間RMSは未判定のままとする。

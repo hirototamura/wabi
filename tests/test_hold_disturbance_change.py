@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from onepiece.cube_scoring import evaluate_cube_records, hold_case_measurements, hold_window
-from onepiece.model import canonical_bytes, ref
-from onepiece.store import Store
+from wabi_record.cube_scoring import evaluate_cube_records, hold_case_measurements, hold_window
+from wabi_record.model import canonical_bytes, ref
+from wabi_record.store import Store
 
 PROJECT = Path(__file__).resolve().parents[1] / "projects/balancing-cube"
 

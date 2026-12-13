@@ -37,7 +37,7 @@ JSON の `sources` に各資料の相対パスと SHA-256 を記録していま�
 
 ```sh
 PYTHONPATH=src python - <<'PY'
-from onepiece import Store
+from wabi_record import Store
 
 store = Store('projects/balancing-cube/store')
 bom = next(
@@ -49,4 +49,4 @@ for part in bom['data']['parts']:
 PY
 ```
 
-更新時は `cube.bom.remrc.hardware` の新しい `revision` を作り、改訂元の正確な版を `derive` リンクで指定します。`onepiece --store projects/balancing-cube/store import <records.json>` を使うと、検証済みの JSON とマニフェストが同じストアに追加されます。10月21日の `cube.bom.remrc@bom-reference-20261021-1` は [CM-04 の数値評価](../en/cube_configuration_catalogue.md) が参照する履歴です。
+更新時は `cube.bom.remrc.hardware` の新しい `revision` を作り、改訂元の正確な版を `derive` リンクで指定します。`wabi_record --store projects/balancing-cube/store import <records.json>` を使うと、検証済みの JSON とマニフェストが同じストアに追加されます。10月21日の `cube.bom.remrc@bom-reference-20261021-1` は [CM-04 の数値評価](../en/cube_configuration_catalogue.md) が参照する履歴です。

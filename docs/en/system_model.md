@@ -1,6 +1,6 @@
-# One-Piece minimum system model
+# Wabi Record minimum system model
 
-One-Piece is the single source of truth for requirements, Key Design Parameters, detailed model parameters, configurations, evidence and decisions. Human HTML and Engineering Agents consume the same versioned records. The balancing-cube project is in concept/development simulation.
+Wabi Record is the single source of truth for requirements, Key Design Parameters, detailed model parameters, configurations, evidence and decisions. Human HTML and Engineering Agents consume the same versioned records. The balancing-cube project is in concept/development simulation.
 
 ## Graph contract
 

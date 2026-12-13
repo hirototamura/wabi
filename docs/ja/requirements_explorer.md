@@ -4,7 +4,7 @@
 
 ```sh
 python -m pip install -e .
-onepiece --store projects/balancing-cube/store explorer serve \
+wabi_record --store projects/balancing-cube/store explorer serve \
   --model-revision requirements-review-20261115-3
 ```
 
@@ -21,13 +21,13 @@ Sitesアカウント、Node.js、隣接リポジトリは起動に不要。
 紐づくブラウザ保存であり、公開版のブラウザ保存とは別になる。
 
 
-要求エクスプローラーのソースとデータ投影処理を One-Piece で管理します。
+要求エクスプローラーのソースとデータ投影処理を Wabi Record で管理します。
 ローカル試作のコミット `d5bcc0c70be1f7b190fbe8368c90e5eec4ac75bf` から移行しました。
-画面のソースは `src/onepiece/explorer_assets/` に含まれ、生成した画面とデータは Git 管理外です。
+画面のソースは `src/wabi_record/explorer_assets/` に含まれ、生成した画面とデータは Git 管理外です。
 
 ```sh
 python -m pip install -e .
-onepiece --store projects/balancing-cube/store explorer build \
+wabi_record --store projects/balancing-cube/store explorer build \
   projects/balancing-cube/explorer --model-revision requirements-review-20261115-3
 python -m http.server 8791 --bind 127.0.0.1 \
   --directory projects/balancing-cube/explorer
@@ -53,12 +53,12 @@ python -m http.server 8791 --bind 127.0.0.1 \
 分離し、エクスポートにモデルとスナップショットの参照を含めます。画面からの要求承認、
 正本の取込、ベースライン変更は行いません。人間の判断は版管理された記録に残します。
 
-標準 API との境界は既存の [`onepiece sysml`](../en/sysml_api.md) を使います。
+標準 API との境界は既存の [`wabi_record sysml`](../en/sysml_api.md) を使います。
 この画面自体が SysML 言語全体を実装しているという意味ではありません。
 
 ECLSS と scrubber の比較画面は任意です。`.[explorer]` をインストールして
 `--engineering-agents-root /path/to/engineering_agents` を指定すると、選択した
-チェックアウトの設定とハッシュを記録します。これらの設定は One-Piece の
+チェックアウトの設定とハッシュを記録します。これらの設定は Wabi Record の
 レビュー済み要求と区別します。
 
 [データの保存と取得](dataset_storage.md) · [英語版](../en/requirements_explorer.md)

@@ -9,9 +9,9 @@ import zipfile
 
 import pytest
 
-from onepiece.cli import main
-from onepiece.datasets import fetch_datasets, file_hash, load_catalog, pack_datasets, verify_datasets
-from onepiece.model import RecordError
+from wabi_record.cli import main
+from wabi_record.datasets import fetch_datasets, file_hash, load_catalog, pack_datasets, verify_datasets
+from wabi_record.model import RecordError
 
 
 @pytest.fixture

@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from shutil import copytree
 
-from onepiece.model import make_record, ref
-from onepiece.store import Store
+from wabi_record.model import make_record, ref
+from wabi_record.store import Store
 
 from refine_model import load_records
 

@@ -1,6 +1,6 @@
 # SpaceX-style systems engineering practice
 
-For new One-Piece requirement statements, use `shall` in English. Apply the [shared source priority](standards.md). SpaceX-style methods supplement the requirements standards; they do not change the selected requirement modal.
+For new Wabi Record requirement statements, use `shall` in English. Apply the [shared source priority](standards.md). SpaceX-style methods supplement the requirements standards; they do not change the selected requirement modal.
 
 Read [Engineering standards](standards.md) first. ISO/IEC/IEEE 29148:2018 is the primary requirements source. NASA standards and systems engineering guidance follow it; ASD-STE100 applies to English writing where compatible. This guide supplies additional engineering methods; it does not override those sources, project authority, or the shared record contract.
 
@@ -13,7 +13,7 @@ Your job is not to romanticize rocket company culture or summarize slides. Your 
 
 When project philosophy docs exist (e.g. `docs/en/CORE.md` / `docs/ja/CORE.md`), honor them for local artifact taxonomy and human/agent authority—but never contradict SpaceX SE fundamentals (stable top-level intent, traded derived KDPs, test-what-you-fly, rising formality with maturity, recorded decisions).
 
-one-piece is **vendor-neutral**: adopt transferable patterns (responsibility, iteration, test hierarchy, modular interfaces), not any single company’s org chart or branding.
+Wabi Record is **vendor-neutral**: adopt transferable patterns (responsibility, iteration, test hierarchy, modular interfaces), not any single company’s org chart or branding.
 
 ## Premise (non-negotiable)
 
@@ -216,7 +216,7 @@ Be concrete: write actual shalls, KDP tables, trade records, and test outlines. 
 
 Use NASA-style SE Engine / NPR-like process coverage when the program truly needs that discipline. Use **spacex-se** when the dominant need is **speed of learning under stable mission intent** with rigorous test evidence.
 
-## Collaboration with One Piece Engineering (when in this repo)
+## Collaboration with Wabi Record (when in this repo)
 
 Map SpaceX SE outputs onto local first-class artifacts when present:
 
