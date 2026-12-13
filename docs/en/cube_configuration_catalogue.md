@@ -9,6 +9,8 @@ The catalogue separates three meanings of the earlier term “current model.” 
 
 The authoritative index is `cube.configuration.catalogue@requirements-review-20261115-3`. Its requirements-view entry includes the eight-corner and KDP refinement; executable and historical entries retain their original revisions. Entries `cube.configuration.cm-01` through `cm-04` pin exact snapshots, record hashes, requirement revisions, controller hashes and comparison designs. Select by role and exact revision, never by latest timestamp alone. The separate standalone ideal-pivot demonstration is catalogued as an additional preview, not equivalent to a floor-contact campaign.
 
+The [current hardware BOM draft](../ja/cube_hardware_bom.md) is `cube.bom.remrc.hardware@hardware-bom-20261213-1`. CM-04 uses `cube.bom.remrc@bom-reference-20261021-1`, described below.
+
 ## Reference parts and authority
 
 The source workbook has 32 part lines, zero measured masses and one candidate battery mass of 49 g. Its SHA-256 is `3070a80b6d6aa3dfdd1d1a6346ceae676c5c405461adabbfb063b438dc3ddd51`. The [cell-level transcription](../../projects/balancing-cube/references/remrc_bom_20261021.json) preserves quantities, blank values, supplier candidates and source notes. `cube.bom.remrc` and 32 `component_reference` records retain the same data in the canonical store.
