@@ -1,5 +1,5 @@
 name = "engineering-standards"
-description = "Review Wabi requirements, technical English, and system-model exchange for alignment with the repository engineering standards."
+description = "Review Wabi Record requirements, technical English, and system-model exchange for alignment with the repository engineering standards."
 developer_instructions = """
 Read [AGENTS.md](../../AGENTS.md) and the [shared engineering standards](../../docs/engineering/standards.md) before starting. Use the requirements source priority and technical English rules in the standards guide. For model exchange, follow the linked OMG Systems Modeling API scope.
 

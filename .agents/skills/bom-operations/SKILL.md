@@ -1,6 +1,6 @@
 ---
 name: bom-operations
-description: Reconcile, compare, and version hardware bills of materials (BOMs), and prepare or import BOM records in Wabi. Use when identifying the current BOM, combining Excel parts lists with measurements or supplier data, comparing configurations, or updating a BOM record.
+description: Reconcile, compare, and version hardware bills of materials (BOMs), and prepare or import BOM records in Wabi Record. Use when identifying the current BOM, combining Excel parts lists with measurements or supplier data, comparing configurations, or updating a BOM record.
 ---
 
 # Hardware BOM operations
@@ -26,7 +26,7 @@ Select the configuration before totaling quantities, mass, or cost. Count altern
 
 ## Register and verify
 
-- For Wabi, read [the registration and lookup procedure](references/wabi.md). For other systems, use the existing schema and import path.
+- For Wabi Record, read [the registration and lookup procedure](references/wabi_record.md). For other systems, use the existing schema and import path.
 - Check row keys for uniqueness at the intended level. Reconcile counts and representative values with the sources. Verify zero versus missing values, alternatives, assemblies, and references to prior revisions. Report additions, changes, removals, and unresolved differences.
 - After importing, read back the exact record ID and revision. Verify idempotency where appropriate by confirming that reimporting the same data creates no duplicates.
 - Report the deliverable, configuration and revision, material changes, unresolved items, checks performed, and working branch when applicable.

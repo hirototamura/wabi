@@ -1,6 +1,6 @@
-# Wabi BOM registration and lookup
+# Wabi Record BOM registration and lookup
 
-Read the target checkout's `AGENTS.md` and project README. Check the existing records and `src/wabi_record/cli.py` for the Store interface. For a concrete Balancing Cube example, see `docs/ja/cube_hardware_bom.md` and `docs/en/cube_configuration_catalogue.md` in Wabi. Find the actual checkout and source revisions when starting work.
+Read the target checkout's `AGENTS.md` and project README. Check the existing records and `src/wabi_record/cli.py` for the Store interface. For a concrete Balancing Cube example, see `docs/ja/cube_hardware_bom.md` and `docs/en/cube_configuration_catalogue.md` in Wabi Record. Find the actual checkout and source revisions when starting work.
 
 ## Prepare the record
 
