@@ -663,7 +663,7 @@ function exportReview() {
     `Model SHA-256: ${DATA.generated_from.model_sha256}`,
     `Snapshot: ${JSON.stringify(DATA.generated_from.snapshot_ref)}`,
     `Source records SHA-256: ${DATA.generated_from.record_set_sha256}`,
-    "Source: Wabi Record Balancing Cube versioned requirements; exported browser-local proposals are not canonical changes.",
+    "Source: Wabi Ledger Balancing Cube versioned requirements; exported browser-local proposals are not canonical changes.",
     "",
     ...entries.flatMap(([id, draft]) => [
       `## ${id} — ${draft.requirement}`,

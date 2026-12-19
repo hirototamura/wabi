@@ -15,7 +15,7 @@ Cubeは、各試験で定める開始事象から3 s以上、外部支持なし�
 
 ## 改定後の試験を実行する
 
-Wabi Recordの正本ストアには改定と人の判断を記録する。実行用スナップショットは下記の手順で別のストアに展開する。Engineering Agentsで実行する場合は、参照元に [証拠を復元したストア](../../projects/balancing-cube/README.md#restore-and-inspect) を使う。
+Wabi Ledgerの正本ストアには改定と人の判断を記録する。実行用スナップショットは下記の手順で別のストアに展開する。Engineering Agentsで実行する場合は、参照元に [証拠を復元したストア](../../projects/balancing-cube/README.md#restore-and-inspect) を使う。
 
 ```sh
 PYTHONPATH=src python projects/balancing-cube/propose_hold_disturbance.py \

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://one-piece.engineering/schemas/record-1.0.json",
-  "title": "Wabi Record record envelope v1.0",
+  "title": "Wabi Ledger record envelope v1.0",
   "type": "object",
   "required": [
     "schema_version",

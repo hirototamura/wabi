@@ -21,27 +21,27 @@ adopted engineering baseline.
 
 ## Use from another environment
 
-Check out the Wabi Record revision containing the catalog and install it with
+Check out the Wabi Ledger revision containing the catalog and install it with
 `python -m pip install -e .`. Authenticate GitHub CLI as yourself (`gh auth login`)
 for private assets. No credentials are stored in catalogs or copied from the Mac.
 
 ```sh
 # Search metadata locally; no download is needed.
-wabi_record datasets list datasets/integration_validation_20261024.json --query qwen
+wabi_ledger datasets list datasets/integration_validation_20261024.json --query qwen
 
 # Restore one historical trial beneath the selected workspace.
-wabi_record datasets fetch datasets/integration_validation_20261024.json \
+wabi_ledger datasets fetch datasets/integration_validation_20261024.json \
   --id qwen27b-memory10-results-20261012 --destination /path/to/workspace
 
 # Check that the restored files still have their recorded hashes.
-wabi_record datasets verify datasets/integration_validation_20261024.json \
+wabi_ledger datasets verify datasets/integration_validation_20261024.json \
   --id qwen27b-memory10-results-20261012 --destination /path/to/workspace
 ```
 
 Pass `--id` more than once to retrieve several datasets. `--path` limits restored
 files to an exact logical path or directory prefix within the selected datasets.
 The required dataset archive is downloaded once and cached by SHA-256 under
-`~/.cache/wabi_record/datasets`; subsequent restores reuse verified bytes. If only
+`~/.cache/wabi_ledger/datasets`; subsequent restores reuse verified bytes. If only
 the old cache at `~/.cache/onepiece/datasets` exists, the CLI continues to use it. Use
 `--cache` to select shared local storage or `--assets-dir` for an offline archive copy.
 An existing file with different bytes stops the operation before new files are
@@ -55,13 +55,13 @@ Each file is installed atomically; an interrupted copy leaves no partial target
 and a retry reuses the verified download cache.
 
 Dataset retrieval restores historical workspace files. It does not import them
-into the canonical store. Use the existing `wabi_record import`/`fetch` commands to
-import a Wabi Record evidence bundle under its own record and hash checks.
+into the canonical store. Use the existing `wabi_ledger import`/`fetch` commands to
+import a Wabi Ledger evidence bundle under its own record and hash checks.
 
 ## Add future datasets
 
 ```sh
-wabi_record datasets pack /path/to/evidence /path/to/prepared-assets \
+wabi_ledger datasets pack /path/to/evidence /path/to/prepared-assets \
   --repository hirototamura/balancing-cube-simulation \
   --release validation-YYYYMMDD --catalog-id validation-YYYYMMDD
 ```

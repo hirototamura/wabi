@@ -1,4 +1,4 @@
-# Wabi Record engineering record core
+# Wabi Ledger engineering record core
 
 These instructions apply to every agent and human contributor, independent of tool or provider. Read [Engineering standards](docs/engineering/standards.md), [CORE](docs/en/CORE.md), [strategy](docs/en/strategy.md), [system model](docs/en/system_model.md), [NASA SE](docs/engineering/nasa_se.md), and [SpaceX-style SE](docs/engineering/spacex_se.md) before engineering changes. All entry points refer to these shared guides.
 

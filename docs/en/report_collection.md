@@ -1,6 +1,6 @@
 # Report collection and recorded design campaigns
 
-Wabi Record owns the canonical requirements, parameters, configurations, evidence
+Wabi Ledger owns the canonical requirements, parameters, configurations, evidence
 and judgments. Engineering Agents produces the simulation reports. The sibling
 `communication` repository provides the report collection, page-preview capture
 and translation tools.

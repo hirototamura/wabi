@@ -1,6 +1,6 @@
 # Balancing Cube: system model and numerical evidence
 
-Wabi Record owns the versioned system model. Engineering Agents reads it, proposes bounded changes, runs MuJoCo, and records results before the next proposal. Canonical JSON commits under `store/commits/` are tracked in Git; the SQLite index, artifact objects and generated HTML are rebuildable local files.
+Wabi Ledger owns the versioned system model. Engineering Agents reads it, proposes bounded changes, runs MuJoCo, and records results before the next proposal. Canonical JSON commits under `store/commits/` are tracked in Git; the SQLite index, artifact objects and generated HTML are rebuildable local files.
 
 The proposed three-second hold and disturbance verification is available for
 [review](../../docs/en/cube_hold_disturbance_change.md) / [改定案](../../docs/ja/cube_hold_disturbance_change.md).
@@ -17,13 +17,13 @@ The original `cube.simulation.snapshot@legacy-20261009` stays immutable. The ear
 
 ## Historical standards and language revision, 11 October 2026
 
-At this checkpoint, the Wabi Record context and report used `cube.simulation.snapshot@standards-draft-20261011-2`. The first standards draft added 96 immutable records to the 6,620 historical records. The shall-priority correction added 91 records, including 37 KDP revisions and their exact requirement links. It preserved the first draft and made 6,807 canonical records. The 22 test obligations and 7 organizational containers had English source text and aligned Japanese translations. Eight atomic child requirements replaced the compound manufacturing and drive obligations. The original IDs remain traceable. This wording was reviewed on 19 October; the reviewed revision is now CM-01.
+At this checkpoint, the Wabi Ledger context and report used `cube.simulation.snapshot@standards-draft-20261011-2`. The first standards draft added 96 immutable records to the 6,620 historical records. The shall-priority correction added 91 records, including 37 KDP revisions and their exact requirement links. It preserved the first draft and made 6,807 canonical records. The 22 test obligations and 7 organizational containers had English source text and aligned Japanese translations. Eight atomic child requirements replaced the compound manufacturing and drive obligations. The original IDs remain traceable. This wording was reviewed on 19 October; the reviewed revision is now CM-01.
 
 [English requirement view](../../docs/en/balancing_cube_requirements.md) / [日本語訳](../../docs/ja/balancing_cube_requirements.md) are generated from the canonical records. [The shared writing policy](../../docs/engineering/standards.md) identifies the source priority: ISO/IEC/IEEE 29148:2018, NASA standards and requirements guidance, then compatible ASD-STE100 Issue 9 rules. English requirements use `shall` under NASA requirements guidance. Its full normative text was not available, so a clause audit is still necessary. A complete STE dictionary audit is also not performed.
 
 ```sh
 PYTHONPATH=src python projects/balancing-cube/migrate_standards.py --write-docs
-PYTHONPATH=src python -m wabi_record --store projects/balancing-cube/store report projects/balancing-cube/report/index.html --project balancing-cube
+PYTHONPATH=src python -m wabi_ledger --store projects/balancing-cube/store report projects/balancing-cube/report/index.html --project balancing-cube
 ```
 
 The first command is idempotent. The authoring script and language catalogs are migration inputs; the Store is the source of truth. The 22 verification cases are plans with no result evidence. Numerical test conditions, physics, saved K, evaluation rules, parameter values and historical evidence targets are unchanged. The API keeps the existing `onepiece-annotation-graph-1` profile and exact source revisions.
@@ -32,22 +32,22 @@ Engineering Agents used `fixed-dt-mvp-2` as its execution default at this checkp
 
 ## Restore and inspect
 
-Install Wabi Record 0.1.1 from this checkout or the wheel attached to the [evidence Release](https://github.com/hirototamura/wabi_record/releases/tag/evidence-balancing-cube-20261011-review2). [evidence-manifest.json](evidence-manifest.json) pins asset URLs, sizes and SHA-256 values. A Git clone includes metadata only: restore artifacts before `check` or execution.
+Install Wabi Ledger 0.1.1 from this checkout or the wheel attached to the [evidence Release](https://github.com/hirototamura/wabi_record/releases/tag/evidence-balancing-cube-20261011-review2). [evidence-manifest.json](evidence-manifest.json) pins asset URLs, sizes and SHA-256 values. A Git clone includes metadata only: restore artifacts before `check` or execution.
 
 ```sh
 python -m pip install -e .
 python - <<'PY'
 import json
-from wabi_record import Store
+from wabi_ledger import Store
 m = json.load(open('projects/balancing-cube/evidence-manifest.json'))
 print(Store('projects/balancing-cube/store').fetch(
     m['bundle']['url'], expected_sha256=m['bundle']['sha256']))
 PY
-wabi_record --store projects/balancing-cube/store check --project balancing-cube
-wabi_record --store projects/balancing-cube/store report projects/balancing-cube/report/index.html --project balancing-cube
+wabi_ledger --store projects/balancing-cube/store check --project balancing-cube
+wabi_ledger --store projects/balancing-cube/store report projects/balancing-cube/report/index.html --project balancing-cube
 ```
 
-For offline use, download the evidence ZIP on a connected machine, transfer it, then run `wabi_record --store projects/balancing-cube/store import /path/to/evidence.zip --sha256 HASH_FROM_MANIFEST`. Identical metadata is retained while missing objects are restored. Repeated delivery creates no duplicate records. The separate report ZIP opens directly at `index.html` and includes its linked original evidence; JSON/context and the CLI remain the agent interface.
+For offline use, download the evidence ZIP on a connected machine, transfer it, then run `wabi_ledger --store projects/balancing-cube/store import /path/to/evidence.zip --sha256 HASH_FROM_MANIFEST`. Identical metadata is retained while missing objects are restored. Repeated delivery creates no duplicate records. The separate report ZIP opens directly at `index.html` and includes its linked original evidence; JSON/context and the CLI remain the agent interface.
 
 ## Acceptance and limits
 
@@ -79,7 +79,7 @@ checkout, restore **all three** new packs before checking or running the store:
 ```sh
 python - <<'PY'
 import json
-from wabi_record import Store
+from wabi_ledger import Store
 m = json.load(open('projects/balancing-cube/campaign-evidence-manifest.json'))
 s = Store('projects/balancing-cube/store')
 for pack in m['packs']:

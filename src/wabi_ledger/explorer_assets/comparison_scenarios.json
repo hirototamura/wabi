@@ -378,7 +378,7 @@
         "product_water_low_l": 50.0
       }
     },
-    "scope_note": "Scenario configuration is the current operational and evaluation contract. It is not a reviewed Wabi Record requirement baseline.",
+    "scope_note": "Scenario configuration is the current operational and evaluation contract. It is not a reviewed Wabi Ledger requirement baseline.",
     "source": "engineering_agents/src/scenario/ssos_eclss_loop/scenario.yaml"
   },
   "scrubber": {

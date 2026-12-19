@@ -18,6 +18,6 @@ Consult the official [ASD-STE100 site](https://www.asd-ste100.org/) and [FAQ](ht
 
 ## System-model exchange
 
-Use **OMG Systems Modeling API and Services 1.0** for the API boundary. Keep its UUID identities, Project/Commit model, standard element payloads, endpoint paths, pagination and error responses. Read [API scope and mapping](../en/sysml_api.md) before changes. The five Wabi Record trace relations are represented by named standard Dependencies. They do not assert native SysML satisfaction, verification or physical compliance.
+Use **OMG Systems Modeling API and Services 1.0** for the API boundary. Keep its UUID identities, Project/Commit model, standard element payloads, endpoint paths, pagination and error responses. Read [API scope and mapping](../en/sysml_api.md) before changes. The five Wabi Ledger trace relations are represented by named standard Dependencies. They do not assert native SysML satisfaction, verification or physical compliance.
 
-Versioned Wabi Record JSON remains the single source of truth for requirements, KDPs, detailed parameters and evidence. An API response or report is a projection of those records. Never add a second authoritative copy in a tool-specific guide or an agent prompt.
+Versioned Wabi Ledger JSON remains the single source of truth for requirements, KDPs, detailed parameters and evidence. An API response or report is a projection of those records. Never add a second authoritative copy in a tool-specific guide or an agent prompt.

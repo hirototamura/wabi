@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from shutil import copytree
 
-from wabi_record.model import make_record, ref
-from wabi_record.store import Store
+from wabi_ledger.model import make_record, ref
+from wabi_ledger.store import Store
 
 from refine_model import load_records
 
