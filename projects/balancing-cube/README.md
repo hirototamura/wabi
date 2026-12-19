@@ -32,7 +32,7 @@ Engineering Agents used `fixed-dt-mvp-2` as its execution default at this checkp
 
 ## Restore and inspect
 
-Install Wabi Ledger 0.1.1 from this checkout or the wheel attached to the [evidence Release](https://github.com/hirototamura/wabi_record/releases/tag/evidence-balancing-cube-20261011-review2). [evidence-manifest.json](evidence-manifest.json) pins asset URLs, sizes and SHA-256 values. A Git clone includes metadata only: restore artifacts before `check` or execution.
+Install Wabi Ledger 0.1.1 from this checkout or the wheel attached to the [evidence Release](https://github.com/hirototamura/wabi_ledger/releases/tag/evidence-balancing-cube-20261011-review2). [evidence-manifest.json](evidence-manifest.json) pins asset URLs, sizes and SHA-256 values. A Git clone includes metadata only: restore artifacts before `check` or execution.
 
 ```sh
 python -m pip install -e .

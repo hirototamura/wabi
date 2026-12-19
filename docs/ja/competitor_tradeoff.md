@@ -1,6 +1,6 @@
 # 競合調査と現在の設計課題
 
-この文書は、[旧調査（commit 6576c356）](https://github.com/hirototamura/wabi_record/blob/6576c356b14c7d287b7ec72a7381d3c7b30b49cd/docs/ja/competitor_tradeoff.md)から競合の観察を引き継ぐ。**旧文書の採用・近傍・後続候補・保留・不採用の判定は、現在の方針として使用しない。** 旧文書末尾の人間／エージェントの権限に関する判断も、現在の[共通方針](../engineering/standards.md)を変更しない。
+この文書は、[旧調査（commit 6576c356）](https://github.com/hirototamura/wabi_ledger/blob/6576c356b14c7d287b7ec72a7381d3c7b30b49cd/docs/ja/competitor_tradeoff.md)から競合の観察を引き継ぐ。**旧文書の採用・近傍・後続候補・保留・不採用の判定は、現在の方針として使用しない。** 旧文書末尾の人間／エージェントの権限に関する判断も、現在の[共通方針](../engineering/standards.md)を変更しない。
 
 旧文書は市場調査PDF（8社、2026-07-12）と各社公開情報を出典としている。このPRではそのPDFを照合していない。以下の8社の要約は当時の観察であり、現在の製品仕様、性能、接続数を再確認した一覧ではない。今回はユーザーが必須とした自動要求検証とdiffに関係するFlow／SysGitの公式資料を追加確認した（2026-10-11）。
 
