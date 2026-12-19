@@ -7,8 +7,8 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from onepiece import Store
-from onepiece.explorer_server import explorer_server
+from wabi_ledger import Store
+from wabi_ledger.explorer_server import explorer_server
 
 ROOT = Path(__file__).resolve().parents[1]
 

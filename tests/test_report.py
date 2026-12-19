@@ -4,8 +4,8 @@ import subprocess
 
 import pytest
 
-from onepiece import Store, make_record, ref
-from onepiece.report import report
+from wabi_ledger import Store, make_record, ref
+from wabi_ledger.report import report
 
 
 def _run_report_javascript(html, expression):
@@ -87,7 +87,7 @@ def test_context_and_report_follow_explicit_active_model(tmp_path):
 
 
 def test_current_projection_pins_campaign_summary_and_reference_versions(tmp_path):
-    from onepiece.store import current_records
+    from wabi_ledger.store import current_records
     old = make_record(project_id="cube", id="summary", revision="1", kind="campaign_summary", data={"prior46": {"pass": 31}})
     new = make_record(project_id="cube", id="summary", revision="2", kind="campaign_summary", created_at="2099-01-01T00:00:00+00:00", data={"prior46": {"pass": 0}})
     design = make_record(project_id="cube", id="best", revision="1", kind="design")
@@ -164,7 +164,7 @@ def test_report_displays_translated_drafts_without_reusing_old_revision_evidence
 
 
 def test_trace_projection_does_not_replace_missing_revision_with_current_id():
-    from onepiece.report import _trace_projection
+    from wabi_ledger.report import _trace_projection
 
     current = make_record(project_id="cube", id="R-HOLD", kind="requirement", revision="current")
     source = make_record(project_id="cube", id="test", kind="test_case",

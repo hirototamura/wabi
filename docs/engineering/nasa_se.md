@@ -1,6 +1,6 @@
 # NASA systems engineering practice
 
-For new One-Piece requirements, use `shall` in English requirement statements. Apply the [shared source priority](standards.md): ISO/IEC/IEEE 29148:2018 first, applicable NASA standards and guidance second, and ASD-STE100 third where compatible. NASA Appendix C identifies `shall` as the requirement modal. ASD-STE100 Issue 9 lists `shall` as unapproved; use its other writing rules where compatible, without claiming full STE compliance.
+For new Wabi Ledger requirements, use `shall` in English requirement statements. Apply the [shared source priority](standards.md): ISO/IEC/IEEE 29148:2018 first, applicable NASA standards and guidance second, and ASD-STE100 third where compatible. NASA Appendix C identifies `shall` as the requirement modal. ASD-STE100 Issue 9 lists `shall` as unapproved; use its other writing rules where compatible, without claiming full STE compliance.
 
 Read [Engineering standards](standards.md) first. ISO/IEC/IEEE 29148:2018 is the primary requirements source. NASA systems engineering standards and this guide provide the next level of requirements and engineering practice. ASD-STE100 applies to English writing where it does not conflict with these sources. This guide does not override ISO, project authority, or the shared record contract.
 
@@ -201,7 +201,7 @@ Be concrete: write actual shalls, tables, checklists, and trade records when use
 - Never tailor away: clear expectations, verifiable requirements, bidirectional traceability, distinction of verification vs validation, recorded material decisions, and configuration identity of baselines.
 - If a process is skipped/combined, explicitly state **what risk that accepts** and **how control is preserved**.
 
-## Collaboration with One Piece Engineering (when in this repo)
+## Collaboration with Wabi Ledger (when in this repo)
 
 Map NASA SE Engine outputs onto local first-class artifacts when present (`docs/en/CORE.md` / `docs/ja/CORE.md`):
 

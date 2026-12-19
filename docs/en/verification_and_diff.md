@@ -10,7 +10,7 @@ The intended flow is:
 
 `changed configuration → affected verification cases → bounded execution → deterministic evaluation → versioned evidence → requirement applicability`
 
-One-Piece shall retain the requirement revision, verification case, evaluation rules, execution configuration and evidence. Engineering Agents shall execute the registered test adapter in its budget. A test adapter may call MuJoCo or another approved analysis tool. A requirement ID or an LLM-generated sentence alone shall not select an executable command.
+Wabi Ledger shall retain the requirement revision, verification case, evaluation rules, execution configuration and evidence. Engineering Agents shall execute the registered test adapter in its budget. A test adapter may call MuJoCo or another approved analysis tool. A requirement ID or an LLM-generated sentence alone shall not select an executable command.
 
 Proposed acceptance criteria:
 
@@ -41,7 +41,7 @@ The minimum demonstration shall change a parameter value, a unit, a requirement 
 
 ## Current implementation and remaining work
 
-**Available in One-Piece:** immutable record revisions, atomic imports, reference and artifact checks, Git-managed canonical JSON, shared context/HTML data, and a limited HTML design-parameter comparison. `onepiece check` validates record integrity and evidence claim scope. It does not run simulations or prove compliance with every engineering requirement. The SysML API publishes the documented read profile; the standard `diffCommits` operation is not implemented.
+**Available in Wabi Ledger:** immutable record revisions, atomic imports, reference and artifact checks, Git-managed canonical JSON, shared context/HTML data, and a limited HTML design-parameter comparison. `wabi_ledger check` validates record integrity and evidence claim scope. It does not run simulations or prove compliance with every engineering requirement. The SysML API publishes the documented read profile; the standard `diffCommits` operation is not implemented.
 
 **Available in Engineering Agents:** the balancing-cube adapter runs bounded CPU tests, supports GPU checks when available, and evaluates recorded numerical screening rules. Its results identify development test cases. It is a scenario-specific implementation, not a general requirement-verification scheduler.
 

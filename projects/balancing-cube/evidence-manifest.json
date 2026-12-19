@@ -7,19 +7,19 @@
   "canonical_records": 6620,
   "bundle": {
     "filename": "balancing-cube-evidence-20261011-review2.zip",
-    "url": "https://github.com/hirototamura/one-piece/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-evidence-20261011-review2.zip",
+    "url": "https://github.com/hirototamura/wabi_ledger/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-evidence-20261011-review2.zip",
     "sha256": "733224a1cc77a5171c75971a6624b24803e18b12ca034d52193824064f336238",
     "size_bytes": 97909010
   },
   "report": {
     "filename": "balancing-cube-report-20261011-review2.zip",
-    "url": "https://github.com/hirototamura/one-piece/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-report-20261011-review2.zip",
+    "url": "https://github.com/hirototamura/wabi_ledger/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-report-20261011-review2.zip",
     "sha256": "7bbfd1f65afbb42cc49f141f7e4be5d2b099cb5a145161463356c6e63e202559",
     "size_bytes": 96664862
   },
   "wheel": {
     "filename": "one_piece_engineering-0.1.1-py3-none-any.whl",
-    "url": "https://github.com/hirototamura/one-piece/releases/download/evidence-balancing-cube-20261011-review2/one_piece_engineering-0.1.1-py3-none-any.whl",
+    "url": "https://github.com/hirototamura/wabi_ledger/releases/download/evidence-balancing-cube-20261011-review2/one_piece_engineering-0.1.1-py3-none-any.whl",
     "sha256": "03531dd16fad2081c0ba73783d2bc5da8b56bbea9a6a3f5fb6fbfc9f1cb9ee24",
     "size_bytes": 38583
   },
@@ -43,7 +43,7 @@
   },
   "verification": {
     "filename": "balancing-cube-verification-20261011-review2.zip",
-    "url": "https://github.com/hirototamura/one-piece/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-verification-20261011-review2.zip",
+    "url": "https://github.com/hirototamura/wabi_ledger/releases/download/evidence-balancing-cube-20261011-review2/balancing-cube-verification-20261011-review2.zip",
     "sha256": "2aced2e67d8ca835e3f058807fae464069675e7f71084dbcfe3d65348d41b0b0",
     "size_bytes": 12188160
   },

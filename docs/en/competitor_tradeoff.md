@@ -1,6 +1,6 @@
 # Competitor research and current design needs
 
-This document restores observations from the [historical study at commit 6576c356](https://github.com/hirototamura/one-piece/blob/6576c356b14c7d287b7ec72a7381d3c7b30b49cd/docs/ja/competitor_tradeoff.md). **Its adoption, deferral and rejection decisions do not apply to the current design.** Its authority assumptions do not change the shared [engineering policy](../engineering/standards.md).
+This document restores observations from the [historical study at commit 6576c356](https://github.com/hirototamura/wabi_ledger/blob/6576c356b14c7d287b7ec72a7381d3c7b30b49cd/docs/ja/competitor_tradeoff.md). **Its adoption, deferral and rejection decisions do not apply to the current design.** Its authority assumptions do not change the shared [engineering policy](../engineering/standards.md).
 
 The source cites a market-research PDF covering eight companies on 2026-07-12. That PDF was not checked in this PR. The following observations are historical. They are not a verified list of current product capabilities or performance. Flow and SysGit sources relevant to the user's two mandatory capabilities were checked on 2026-10-11.
 
@@ -27,4 +27,4 @@ SysGit describes `.sysml` files stored in Git, branching and merging, and textua
 
 The user requires two capabilities: **automated verification against requirements**, and **Git-like change and diff management**. Link these capabilities: a change identifies affected tests, execution produces evidence, and each result refers to exact requirement and configuration revisions. A previous pass shall not transfer to a changed configuration without an applicability check.
 
-One-Piece owns records and evidence. Engineering Agents executes bounded tests. ISO/IEC/IEEE 29148:2018 remains the first requirements reference. Preserve the SysML API boundary. See [design and acceptance criteria](verification_and_diff.md) and the [Japanese study](../ja/competitor_tradeoff.md).
+Wabi Ledger owns records and evidence. Engineering Agents executes bounded tests. ISO/IEC/IEEE 29148:2018 remains the first requirements reference. Preserve the SysML API boundary. See [design and acceptance criteria](verification_and_diff.md) and the [Japanese study](../ja/competitor_tradeoff.md).

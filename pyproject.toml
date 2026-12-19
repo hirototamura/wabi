@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "one-piece-engineering"
+name = "wabi_ledger"
 version = "0.5.0"
 description = "Versioned system models and engineering evidence, with rebuildable indexes"
 requires-python = ">=3.11"
@@ -16,10 +16,11 @@ dev = ["pytest>=8", "jsonschema>=4"]
 explorer = ["pyyaml>=6"]
 
 [project.scripts]
-onepiece = "onepiece.cli:main"
+wabi_ledger = "wabi_ledger.cli:main"
+onepiece = "wabi_ledger.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-onepiece = ["record.schema.json", "standards/omg/SystemsModelingAPI/1.0/*.json", "explorer_assets/*.html", "explorer_assets/*.js", "explorer_assets/*.css", "explorer_assets/*.json"]
+wabi_ledger = ["record.schema.json", "standards/omg/SystemsModelingAPI/1.0/*.json", "explorer_assets/*.html", "explorer_assets/*.js", "explorer_assets/*.css", "explorer_assets/*.json"]

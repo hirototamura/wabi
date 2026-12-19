@@ -118,4 +118,4 @@ def make_record(*, project_id: str, id: str, kind: str, product_node: str = "sys
 def record_schema() -> dict:
     """Return the packaged public JSON Schema; domain-specific semantics add checks."""
     from importlib.resources import files
-    return json.loads(files("onepiece").joinpath("record.schema.json").read_text(encoding="utf-8"))
+    return json.loads(files("wabi_ledger").joinpath("record.schema.json").read_text(encoding="utf-8"))

@@ -5,8 +5,8 @@ import copy
 import hashlib
 import json
 from pathlib import Path
-from onepiece.model import canonical_bytes, digest, make_record, ref
-from onepiece.store import Store
+from wabi_ledger.model import canonical_bytes, digest, make_record, ref
+from wabi_ledger.store import Store
 
 ROOT=Path(__file__).resolve().parent
 PROJECT='balancing-cube'

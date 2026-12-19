@@ -27,7 +27,7 @@ It runs without Sites or Node.js; bundled ECLSS/scrubber examples are scenario c
 python -m pip install -e .
 python projects/balancing-cube/apply_requirement_review.py --write-docs
 python -m pytest
-onepiece --store projects/balancing-cube/store explorer serve \
+wabi_ledger --store projects/balancing-cube/store explorer serve \
   --model-revision requirements-review-20261115-3
 ```
 

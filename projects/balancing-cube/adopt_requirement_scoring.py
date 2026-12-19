@@ -5,8 +5,8 @@ import copy
 from pathlib import Path
 import runpy
 
-from onepiece.model import digest, make_record, ref
-from onepiece.store import Store
+from wabi_ledger.model import digest, make_record, ref
+from wabi_ledger.store import Store
 
 ROOT = Path(__file__).resolve().parent
 REVISION = "requirement-scoring-20261115-2"

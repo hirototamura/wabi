@@ -1,6 +1,16 @@
-"""One Piece Engineering's versioned, local system-model/evidence core."""
-from .model import EDGE_TYPES, RecordError, canonical_bytes, make_record, record_schema, ref, validate_record
-from .store import ConflictError, IntegrityError, Store
+"""Compatibility imports for the original onepiece package name."""
 
-__all__ = ["EDGE_TYPES", "RecordError", "ConflictError", "IntegrityError", "Store", "canonical_bytes", "make_record", "record_schema", "ref", "validate_record"]
-__version__ = "0.5.0"
+import importlib
+import sys
+
+from wabi_ledger import *
+from wabi_ledger import __all__, __version__
+
+# Share module identities for callers that mix the two package names.
+for module in (
+    "_explorer_claims", "_explorer_projection", "cube_scoring", "datasets",
+    "explorer", "explorer_server", "model", "report", "scoring", "store", "sysml",
+):
+    target = importlib.import_module(f"wabi_ledger.{module}")
+    sys.modules[f"{__name__}.{module}"] = target
+    globals()[module] = target

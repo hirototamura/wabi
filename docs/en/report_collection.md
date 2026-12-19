@@ -1,15 +1,13 @@
 # Report collection and recorded design campaigns
 
-One-Piece owns the canonical requirements, parameters, configurations, evidence
-and judgments. Engineering Agents owns the derived bilingual report collection,
-page-preview capture and translation tools. The report collection is not another
-source of engineering truth.
+Wabi Ledger owns the canonical requirements, parameters, configurations, evidence
+and judgments. Engineering Agents produces the simulation reports. The sibling
+`communication` repository provides the report collection, page-preview capture
+and translation tools.
 
-The [Engineering Agents report-library guide](https://github.com/hirototamura/engineering_agents/blob/codex/mujoco-evidence-loop/docs/en/report_library.md)
-describes the local catalog, latest-title grouping, language links and actual
-page screenshots. The main view selects the newest source-file modification time
-for a matching title. This rule does not replace canonical record revisions or
-the model diff. All original source versions remain available.
+The main view selects the newest source-file modification time for a matching
+title. All original source versions remain available. See the catalog workflow in
+the [Engineering Agents report-library guide](https://github.com/hirototamura/engineering_agents/blob/main/docs/en/users/guides/reports.md).
 
 ## Recorded Qwen development campaigns
 

@@ -5,7 +5,7 @@ The human-approved method is `requirement_max_deficit_v1`. Its canonical contrac
 Run `PYTHONPATH=src python projects/balancing-cube/adopt_requirement_scoring.py` to
 import its immutable records into this checkout's Cube store. The script is idempotent.
 
-`onepiece.scoring.evaluate_requirements(contract, measurements, domain=...)` returns
+`wabi_ledger.scoring.evaluate_requirements(contract, measurements, domain=...)` returns
 each requirement's exact reference, measured value, limit, unit, status and deficit.
 It accepts `hardware` or `simulation` as the evidence domain. The caller owns the
 provenance and validity of supplied measurements; this calculation does not execute
@@ -28,7 +28,7 @@ pass before a fail. There are no weights, KDP rewards, margin bonuses or extra
 recovery objectives. Hierarchical mission/repeatability checks are not summed into
 their child performance checks.
 
-`onepiece.cube_scoring.evaluate_cube_records(records, snapshot)` uses the first
+`wabi_ledger.cube_scoring.evaluate_cube_records(records, snapshot)` uses the first
 10 seconds, including release. Peaks come from existing trajectory samples. RMS
 uses trapezoidal integration of squared tilt, interpolating the endpoint at 10 s.
 This differs from the legacy final-one-second sample RMS. Missing, nonfinite,

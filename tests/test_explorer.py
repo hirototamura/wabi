@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from onepiece import Store, make_record, ref
-from onepiece.explorer import build_explorer
-from onepiece._explorer_claims import project_claims
-from onepiece.model import canonical_bytes
+from wabi_ledger import Store, make_record, ref
+from wabi_ledger.explorer import build_explorer
+from wabi_ledger._explorer_claims import project_claims
+from wabi_ledger.model import canonical_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 

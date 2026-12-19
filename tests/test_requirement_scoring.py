@@ -5,10 +5,10 @@ import runpy
 
 import pytest
 
-from onepiece.cube_scoring import evaluate_cube_records, hold_measurements, selection_key
-from onepiece.model import canonical_bytes
-from onepiece.scoring import assess, evaluate_requirements
-from onepiece.store import Store
+from wabi_ledger.cube_scoring import evaluate_cube_records, hold_measurements, selection_key
+from wabi_ledger.model import canonical_bytes
+from wabi_ledger.scoring import assess, evaluate_requirements
+from wabi_ledger.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 
