@@ -1,6 +1,6 @@
-# Wabi Record 最小システムモデル
+# Wabi Ledger 最小システムモデル
 
-Wabi Recordは要求、KDP（Key Design Parameter）、詳細パラメータ、構成、証拠、判断のSingle Source of Truthを管理する。Engineering Agentsと人間のHTMLは同じ版付き記録を読む。現在の対象はCubeの概念・開発試験段階である。
+Wabi Ledgerは要求、KDP（Key Design Parameter）、詳細パラメータ、構成、証拠、判断のSingle Source of Truthを管理する。Engineering Agentsと人間のHTMLは同じ版付き記録を読む。現在の対象はCubeの概念・開発試験段階である。
 
 ## 最小のグラフ
 

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from wabi_record import ConflictError, IntegrityError, RecordError, Store, make_record, ref
-from wabi_record.store import file_sha256
+from wabi_ledger import ConflictError, IntegrityError, RecordError, Store, make_record, ref
+from wabi_ledger.store import file_sha256
 
 
 def record(id="req.balance", kind="requirement", **kw):
@@ -214,7 +214,7 @@ def test_record_schema_accepts_real_envelope():
 
 
 def test_baseline_members_pin_real_revision_hashes_atomically(tmp_path):
-    from wabi_record.model import digest
+    from wabi_ledger.model import digest
     store = Store(tmp_path)
     requirement = record()
     store.import_records([requirement])
@@ -231,7 +231,7 @@ def test_baseline_members_pin_real_revision_hashes_atomically(tmp_path):
 
 
 def test_packaged_schema_matches_source_and_unknown_fields_are_preserved(tmp_path):
-    from wabi_record import record_schema
+    from wabi_ledger import record_schema
     source = json.loads((Path(__file__).parents[1] / "schemas" / "record.schema.json").read_text())
     assert record_schema() == source
     envelope = record()
@@ -275,7 +275,7 @@ def test_bundle_missing_objects_and_symlink_entries_rejected(tmp_path):
 
 
 def test_cli_import_context_and_required_zip_hash(tmp_path, capsys):
-    from wabi_record.cli import main
+    from wabi_ledger.cli import main
     source = tmp_path / "records.json"
     source.write_text(json.dumps([record()]))
     args = ["--store", str(tmp_path / "store")]
@@ -382,7 +382,7 @@ def test_context_pins_requirement_revision_and_does_not_mix_superseded_trace(tmp
 ])
 def test_current_revisions_and_active_context_compare_timestamp_instants(tmp_path, older_at, newer_at,
                                                                        older_revision, newer_revision):
-    from wabi_record.store import current_records
+    from wabi_ledger.store import current_records
     snapshots = [make_record(project_id='cube', id='snapshot', revision=rev, kind='simulation_snapshot',
                              created_at=at) for rev, at in [(older_revision, older_at), (newer_revision, newer_at)]]
     active = [make_record(project_id='cube', id='active', revision=rev, kind='system_model', created_at=at,

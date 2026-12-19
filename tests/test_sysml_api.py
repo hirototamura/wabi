@@ -8,9 +8,9 @@ from wsgiref.util import setup_testing_defaults
 
 import pytest
 
-from wabi_record import Store, RecordError, make_record, ref
-from wabi_record.cli import main
-from wabi_record.sysml import (APIError, ReadProvider, commit_request, export_view,
+from wabi_ledger import Store, RecordError, make_record, ref
+from wabi_ledger.cli import main
+from wabi_ledger.sysml import (APIError, ReadProvider, commit_request, export_view,
                             openapi, project_view, records_from_view, uid, validate_payload)
 
 

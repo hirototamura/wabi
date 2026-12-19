@@ -20,9 +20,9 @@ def _preferred_path(current: Path, legacy: Path) -> Path:
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="wabi_record", description="Versioned system model and engineering evidence")
-    p.add_argument("--store", default=_preferred_path(Path(".wabi_record"), Path(".onepiece")),
-                   help="local JSON record store (default .wabi_record, or an existing .onepiece store)")
+    p = argparse.ArgumentParser(prog="wabi_ledger", description="Versioned system model and engineering evidence")
+    p.add_argument("--store", default=_preferred_path(Path(".wabi_ledger"), Path(".onepiece")),
+                   help="local JSON record store (default .wabi_ledger, or an existing .onepiece store)")
     sub = p.add_subparsers(dest="command", required=True)
     imp = sub.add_parser("import", help="atomically import records or a SHA-256-checked ZIP bundle")
     imp.add_argument("source", type=Path)
@@ -81,7 +81,7 @@ def parser() -> argparse.ArgumentParser:
         if operation == "fetch":
             cache_root = Path.home() / ".cache"
             ds.add_argument("--cache", type=Path,
-                            default=_preferred_path(cache_root / "wabi_record/datasets", cache_root / "onepiece/datasets"))
+                            default=_preferred_path(cache_root / "wabi_ledger/datasets", cache_root / "onepiece/datasets"))
             ds.add_argument("--assets-dir", type=Path, help="read already-downloaded assets for offline restoration")
             ds.add_argument("--path", dest="path_prefix", help="restore only this logical path or directory prefix")
     baseline = sub.add_parser("baseline", help="record a separate, explicit human configuration-baseline action")

@@ -10,8 +10,8 @@ import runpy
 
 import pytest
 
-from wabi_record.model import canonical_bytes, digest, ref
-from wabi_record.store import Store, current_records
+from wabi_ledger.model import canonical_bytes, digest, ref
+from wabi_ledger.store import Store, current_records
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1] / "projects/balancing-cube"

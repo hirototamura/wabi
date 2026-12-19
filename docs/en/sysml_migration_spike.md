@@ -1,10 +1,10 @@
 # Cube SysML migration experiment
 
-This bounded experiment explores a native SysML representation of a real reviewed Cube slice. Wabi Record's versioned JSON remains authoritative. The example is a manually constructed candidate, not a production exporter, independent SysML certification, or a claim of complete SysML semantics.
+This bounded experiment explores a native SysML representation of a real reviewed Cube slice. Wabi Ledger's versioned JSON remains authoritative. The example is a manually constructed candidate, not a production exporter, independent SysML certification, or a claim of complete SysML semantics.
 
 ## Pinned input and recovery
 
-The source is commit `a9ba4933a54b413437f8487b847f8ff4e7e26c79292cc3ce79457307197ac6dd`, with record revision `reviewed-20261019-1`. The five records are `R-HOLD`, `cube.function.control-balance`, `cube.component.controller`, `D-SIDE`, and `cube.verify.R-HOLD`. Their canonical JSON bytes and SHA-256 digests are pinned in [spike.py](../../projects/balancing-cube/sysml_migration/spike.py). Canonical bytes are the Wabi Record canonical serialization, not the original whitespace of the enclosing commit file.
+The source is commit `a9ba4933a54b413437f8487b847f8ff4e7e26c79292cc3ce79457307197ac6dd`, with record revision `reviewed-20261019-1`. The five records are `R-HOLD`, `cube.function.control-balance`, `cube.component.controller`, `D-SIDE`, and `cube.verify.R-HOLD`. Their canonical JSON bytes and SHA-256 digests are pinned in [spike.py](../../projects/balancing-cube/sysml_migration/spike.py). Canonical bytes are the Wabi Ledger canonical serialization, not the original whitespace of the enclosing commit file.
 
 Build a portable recovery package and check it without the original store:
 

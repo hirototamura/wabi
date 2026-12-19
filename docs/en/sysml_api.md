@@ -1,6 +1,6 @@
 # OMG Systems Modeling API boundary
 
-Wabi Record 0.2.0 provides a REST/HTTP read provider for **OMG Systems Modeling API and Services 1.0**. The [formal specification](https://www.omg.org/spec/SystemsModelingAPI/1.0/) defines independent service conformance points. This implementation targets **ProjectService Read** and **ElementNavigationService**. It does not claim conformance to the complete API, OSLC, a SysML language compiler, or a native requirement/parameter metamodel transformation.
+Wabi Ledger 0.2.0 provides a REST/HTTP read provider for **OMG Systems Modeling API and Services 1.0**. The [formal specification](https://www.omg.org/spec/SystemsModelingAPI/1.0/) defines independent service conformance points. This implementation targets **ProjectService Read** and **ElementNavigationService**. It does not claim conformance to the complete API, OSLC, a SysML language compiler, or a native requirement/parameter metamodel transformation.
 
 ## Supported contract
 
@@ -25,9 +25,9 @@ The `onepiece-annotation-graph-1` profile uses standard SysML/KerML payload clas
 
 - One root `Package` identifies the source project.
 - Each immutable record revision is a `Comment`. Its `body` contains the complete canonical JSON envelope. The body preserves source ID, revision, kind, values, units, uncertainty, approval state, provenance, artifact hashes and references embedded in data. A standard `Annotation` relates that Comment to the project Package.
-- Each explicit Wabi Record trace edge is a standard `Dependency`. Its `declaredName` is `derive`, `satisfy`, `verify`, `allocate` or `constrain`. `source/client` and `target/supplier` point to the exact source and target record revisions. Edge notes and extension fields remain in the source Comment body.
+- Each explicit Wabi Ledger trace edge is a standard `Dependency`. Its `declaredName` is `derive`, `satisfy`, `verify`, `allocate` or `constrain`. `source/client` and `target/supplier` point to the exact source and target record revisions. Edge notes and extension fields remain in the source Comment body.
 
-These five names are **Wabi Record relation semantics carried by Dependencies**. They are not native SysML `SatisfyRequirementUsage`, `RequirementVerificationMembership` or `AllocationUsage` instances. In particular, a `verify` Dependency does not assert physical compliance. A receiving tool can navigate and preserve the graph using the standard API before adding a project-specific semantic mapping to native requirement, attribute or part definitions. Arbitrary external SysML models cannot yet be converted into Wabi Record requirements automatically.
+These five names are **Wabi Ledger relation semantics carried by Dependencies**. They are not native SysML `SatisfyRequirementUsage`, `RequirementVerificationMembership` or `AllocationUsage` instances. In particular, a `verify` Dependency does not assert physical compliance. A receiving tool can navigate and preserve the graph using the standard API before adding a project-specific semantic mapping to native requirement, attribute or part definitions. Arbitrary external SysML models cannot yet be converted into Wabi Ledger requirements automatically.
 
 All annotation graph elements are unowned. Thus `roots` returns all elements with no owner, not just the project Package. No synthetic containment or derived ownership is asserted. No optional FullDerivedProperty or DerivedPropertyPassthrough conformance point is claimed.
 
@@ -36,13 +36,13 @@ UUIDv5 identities include the profile's object category and source project. Reco
 ## Exchange and migration
 
 ```sh
-wabi_record --store projects/balancing-cube/store sysml export /tmp/cube-api.json --project balancing-cube
-wabi_record --store projects/balancing-cube/store sysml check /tmp/cube-api.json
-wabi_record --store restored sysml import /tmp/cube-api.json --sha256 EXPECTED_SHA256 --artifacts-root ./verified-artifacts
-wabi_record --store projects/balancing-cube/store sysml serve --port 9000
+wabi_ledger --store projects/balancing-cube/store sysml export /tmp/cube-api.json --project balancing-cube
+wabi_ledger --store projects/balancing-cube/store sysml check /tmp/cube-api.json
+wabi_ledger --store restored sysml import /tmp/cube-api.json --sha256 EXPECTED_SHA256 --artifacts-root ./verified-artifacts
+wabi_ledger --store projects/balancing-cube/store sysml serve --port 9000
 ```
 
-`export` returns the file SHA-256, Project UUID, Commit UUID and counts. The exchange envelope contains standard `project`, `branch`, `commit` and `elements` payloads, plus the profile identifier and a `commit_request`. The envelope itself is Wabi Record's portable format. **Only its `commit_request` value** is the standard POST body for `/projects/{destinationProjectId}/commits` on a compatible external service. Destination project creation, authorization and branch selection remain the responsibility of that service. No remote write is performed by this CLI. Receiving tools may impose additional semantic checks beyond the API schema.
+`export` returns the file SHA-256, Project UUID, Commit UUID and counts. The exchange envelope contains standard `project`, `branch`, `commit` and `elements` payloads, plus the profile identifier and a `commit_request`. The envelope itself is Wabi Ledger's portable format. **Only its `commit_request` value** is the standard POST body for `/projects/{destinationProjectId}/commits` on a compatible external service. Destination project creation, authorization and branch selection remain the responsibility of that service. No remote write is performed by this CLI. Receiving tools may impose additional semantic checks beyond the API schema.
 
 `check` validates the official concrete payload schemas and regenerates the graph from its annotations. It rejects missing elements, changed relationships, UUID drift, inconsistent revisions or a changed CommitRequest. `import` additionally checks the publisher's expected SHA-256, then uses the existing atomic record importer. Existing revisions cannot change. Missing artifact bytes still reject an import; the API export does not carry evidence files. Restore evidence bundles or supply verified artifacts separately. Re-importing an identical exchange remains idempotent. The CLI imports only this lossless annotation profile; it does not treat arbitrary external Comments as approved requirements.
 
@@ -50,7 +50,7 @@ The existing `context`, evidence bundle, HTML and Engineering Agents interfaces 
 
 ## Official schemas and conformance checks
 
-The installed wheel includes the unchanged official [OpenAPI.json](https://www.omg.org/spec/SystemsModelingAPI/20250201/OpenAPI.json) and [Schema.json](https://www.omg.org/spec/SystemsModelingAPI/20250201/Schema.json), with their URLs, retrieval date, byte sizes and SHA-256 values in [sources.json](../../src/wabi_record/standards/omg/SystemsModelingAPI/1.0/sources.json). Both files are verified before use. These OMG documents retain their original ownership; the repository's Apache license does not relicense them.
+The installed wheel includes the unchanged official [OpenAPI.json](https://www.omg.org/spec/SystemsModelingAPI/20250201/OpenAPI.json) and [Schema.json](https://www.omg.org/spec/SystemsModelingAPI/20250201/Schema.json), with their URLs, retrieval date, byte sizes and SHA-256 values in [sources.json](../../src/wabi_ledger/standards/omg/SystemsModelingAPI/1.0/sources.json). Both files are verified before use. These OMG documents retain their original ownership; the repository's Apache license does not relicense them.
 
 Validation uses the OpenAPI response and request components. For offline resolution, the validator embeds Schema Objects under one document, removes their resource `$id` values, and resolves known relative/absolute component references to their packaged component names. It changes no field constraints. The original files remain byte-for-byte unchanged. Concrete response validation selects the actual metaclass branch of each official inheritance union. Tests also validate the complete standard CommitRequest schema, not a custom substitute.
 

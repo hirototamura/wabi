@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from wabi_record import Store
-from wabi_record._explorer_projection import project_model
-from wabi_record.model import canonical_bytes
-from wabi_record.store import current_records
+from wabi_ledger import Store
+from wabi_ledger._explorer_projection import project_model
+from wabi_ledger.model import canonical_bytes
+from wabi_ledger.store import current_records
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -1,3 +1,3 @@
-from wabi_record.cli import main
+from wabi_ledger.cli import main
 
 raise SystemExit(main())

@@ -2,7 +2,7 @@
 
 import sys
 
-from wabi_record import cli
+from wabi_ledger import cli
 
 if __name__ == "__main__":
     raise SystemExit(cli.main())

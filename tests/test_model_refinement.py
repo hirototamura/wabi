@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from wabi_record import Store
-from wabi_record._explorer_projection import project_model
-from wabi_record.model import canonical_bytes, digest
+from wabi_ledger import Store
+from wabi_ledger._explorer_projection import project_model
+from wabi_ledger.model import canonical_bytes, digest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -112,4 +112,4 @@ assert(!related.some(e => e.type === 'constrain' && e.source === 'C-FIT'));
 assert(related.filter(e => e.type === 'constrain').every(e => e.sourceRevision && e.targetRevision));
 assert.equal(vm.runInContext('graphNode("D-SIDE").kind', context), 'design_parameter');
 """
-    subprocess.run(["node", "-e", script, str(ROOT / "src/wabi_record/explorer_assets/app.js"), str(path)], check=True)
+    subprocess.run(["node", "-e", script, str(ROOT / "src/wabi_ledger/explorer_assets/app.js"), str(path)], check=True)

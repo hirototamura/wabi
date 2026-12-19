@@ -20,7 +20,7 @@ __pycache__/
 .venv/
 build/
 dist/
-.wabi_record/
+.wabi_ledger/
 .onepiece/
 
 # Compact canonical JSON is tracked; artifact bytes and derived indexes are not.

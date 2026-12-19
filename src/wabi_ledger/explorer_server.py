@@ -10,7 +10,7 @@ from .explorer import build_explorer
 @contextmanager
 def explorer_server(store, *, port=8791, **options):
     """Build once at startup; serve only the temporary projection on loopback."""
-    with TemporaryDirectory(prefix="wabi_record-explorer-") as directory:
+    with TemporaryDirectory(prefix="wabi_ledger-explorer-") as directory:
         build_explorer(store, directory, bundled_comparisons=True, **options)
         handler = partial(SimpleHTTPRequestHandler, directory=directory)
         with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:

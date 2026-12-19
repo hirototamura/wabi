@@ -19,18 +19,18 @@ SHA-256 が一致する既存 Release のファイルを再利用します。既
 ```sh
 python -m pip install -e .
 gh auth login
-wabi_record datasets list datasets/integration_validation_20261024.json --query qwen
-wabi_record datasets fetch datasets/integration_validation_20261024.json \
+wabi_ledger datasets list datasets/integration_validation_20261024.json --query qwen
+wabi_ledger datasets fetch datasets/integration_validation_20261024.json \
   --id qwen27b-memory10-results-20261012 --destination /path/to/workspace
-wabi_record datasets verify datasets/integration_validation_20261024.json \
+wabi_ledger datasets verify datasets/integration_validation_20261024.json \
   --id qwen27b-memory10-results-20261012 --destination /path/to/workspace
 ```
 
-別の環境では、カタログを含む Wabi Record のコミットを取得してください。非公開データの
+別の環境では、カタログを含む Wabi Ledger のコミットを取得してください。非公開データの
 認証には、その環境で本人の GitHub CLI を使います。認証情報を Mac から複製しません。
 
 `--id` は複数指定できます。`--path` で復元するファイルやディレクトリを絞れます。
-必要なアーカイブを一度取得し、`~/.cache/wabi_record/datasets` に SHA-256 ごとに保存します。
+必要なアーカイブを一度取得し、`~/.cache/wabi_ledger/datasets` に SHA-256 ごとに保存します。
 旧キャッシュの `~/.cache/onepiece/datasets` だけが存在する場合は、そのキャッシュを引き続き使います。
 `--cache` で保存先を、`--assets-dir` でオフラインのアーカイブ置場を指定できます。
 既存ファイルが異なる内容なら、新しいファイルの配置前に停止します。上書きは行いません。
@@ -42,9 +42,9 @@ wabi_record datasets verify datasets/integration_validation_20261024.json \
 再実行ではハッシュ確認済みのダウンロードを再利用します。
 
 データセットの取得は、過去の作業ファイルの復元です。正本ストアへの取込は別操作です。
-Wabi Record 証拠パックを取り込む場合は、既存の `import` / `fetch` の記録検査を使います。
+Wabi Ledger 証拠パックを取り込む場合は、既存の `import` / `fetch` の記録検査を使います。
 
-今後は `wabi_record datasets pack` でカタログとアーカイブを作成し、新しい非公開 Release に
+今後は `wabi_ledger datasets pack` でカタログとアーカイブを作成し、新しい非公開 Release に
 保存してください。リモートのハッシュとクリーン環境での復元を確認してからカタログを
 Git にコミットします。公開済みのアーカイブや過去の測定結果を置換せず、新しいデータや
 版として追加します。

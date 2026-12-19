@@ -9,9 +9,9 @@ import zipfile
 
 import pytest
 
-from wabi_record.cli import main
-from wabi_record.datasets import fetch_datasets, file_hash, load_catalog, pack_datasets, verify_datasets
-from wabi_record.model import RecordError
+from wabi_ledger.cli import main
+from wabi_ledger.datasets import fetch_datasets, file_hash, load_catalog, pack_datasets, verify_datasets
+from wabi_ledger.model import RecordError
 
 
 @pytest.fixture

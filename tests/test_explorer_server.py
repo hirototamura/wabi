@@ -7,8 +7,8 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from wabi_record import Store
-from wabi_record.explorer_server import explorer_server
+from wabi_ledger import Store
+from wabi_ledger.explorer_server import explorer_server
 
 ROOT = Path(__file__).resolve().parents[1]
 

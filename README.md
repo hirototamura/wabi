@@ -1,4 +1,4 @@
-# Wabi Record
+# Wabi Ledger
 
 A local, versioned system model and engineering evidence core. Requirements, Key Design Parameters (KDPs), detailed model parameters, designs, experiments and decisions share stable IDs and explicit revision references. Humans and [Engineering Agents](https://github.com/hirototamura/engineering_agents) consume the same records through the [Balancing Cube integration](projects/balancing-cube/README.md).
 
@@ -9,7 +9,7 @@ The graph has an [OMG Systems Modeling API 1.0 read and exchange boundary](docs/
 [Strategy](docs/en/strategy.md) / [戦略](docs/ja/strategy.md) records current strategies and specifications. CORE.md holds long-term philosophy and requires explicit human approval before edits. Other Markdown filenames under docs use lowercase snake_case.
 
 [Requirements explorer](docs/en/requirements_explorer.md) runs as a local web app with
-`wabi_record --store projects/balancing-cube/store explorer serve` and builds the interactive
+`wabi_ledger --store projects/balancing-cube/store explorer serve` and builds the interactive
 Cube view from an exact canonical model revision. [Dataset retrieval](docs/en/dataset_storage.md)
 indexes historical validation evidence and retrieves selected, hash-checked
 datasets from private GitHub Releases or offline assets.
@@ -38,29 +38,29 @@ Python 3.11 or newer. JSON Schema validation uses `jsonschema`; no database serv
 
 ```sh
 python -m pip install -e '.[test]'
-wabi_record --help
+wabi_ledger --help
 python -m pytest
 ```
 
-Install and import the package as `wabi_record`. The `onepiece` CLI and Python imports remain aliases for existing scripts. Remove the old `one-piece-engineering` distribution before installing this checkout in the same environment, since both distributions provide the compatibility package.
+Install and import the package as `wabi_ledger`. The `onepiece` CLI and Python imports remain aliases for existing scripts. Remove the old `one-piece-engineering` distribution before installing this checkout in the same environment, since both distributions provide the compatibility package.
 
-The following examples use `.wabi_record` as the local store. The CLI uses an existing `.onepiece` store when `.wabi_record` is absent. Put `--store PATH` before the subcommand to select another store explicitly. Published record IDs, evidence bundle and dataset catalog formats, and SysML exchange identities retain their original identifiers.
+The following examples use `.wabi_ledger` as the local store. The CLI uses an existing `.onepiece` store when `.wabi_ledger` is absent. Put `--store PATH` before the subcommand to select another store explicitly. Published record IDs, evidence bundle and dataset catalog formats, and SysML exchange identities retain their original identifiers.
 
 ```sh
-wabi_record --store .wabi_record import records.json --artifacts-root ./source-results
-wabi_record --store .wabi_record check
-wabi_record --store .wabi_record context --project balancing-cube --max-designs 20 --max-evidence 50 --output context.json
-wabi_record --store .wabi_record report report.html --project balancing-cube
-wabi_record --store .wabi_record bundle evidence.zip --project balancing-cube
+wabi_ledger --store .wabi_ledger import records.json --artifacts-root ./source-results
+wabi_ledger --store .wabi_ledger check
+wabi_ledger --store .wabi_ledger context --project balancing-cube --max-designs 20 --max-evidence 50 --output context.json
+wabi_ledger --store .wabi_ledger report report.html --project balancing-cube
+wabi_ledger --store .wabi_ledger bundle evidence.zip --project balancing-cube
 ```
 
 `bundle` prints the ZIP SHA-256. Imports and downloads of ZIP evidence require the expected hash obtained from the publisher:
 
 ```sh
-wabi_record --store restored import evidence.zip --sha256 EXPECTED_SHA256
-wabi_record --store restored fetch https://example.org/releases/evidence.zip --sha256 EXPECTED_SHA256
-wabi_record --store restored reindex
-wabi_record --store restored check
+wabi_ledger --store restored import evidence.zip --sha256 EXPECTED_SHA256
+wabi_ledger --store restored fetch https://example.org/releases/evidence.zip --sha256 EXPECTED_SHA256
+wabi_ledger --store restored reindex
+wabi_ledger --store restored check
 ```
 
 `fetch` also accepts a local `file:///absolute/path/evidence.zip` URL for offline restoration. HTTPS downloads are bounded; redirects, ZIP entries, expansion limits, artifact hashes and references are checked before publication. ZIP contents are not extracted to caller-controlled paths. A published Release asset is a distribution of evidence, not approval of a requirement or design.
@@ -84,10 +84,10 @@ Compact canonical JSON under `projects/*/store/commits/` can be versioned in Git
 
 ## Record and graph contract
 
-The public structural contract is [schemas/record.schema.json](schemas/record.schema.json), also included in the installed package as `wabi_record.record_schema()`. Cross-record graph, artifact-integrity and evidence-scope checks are additional semantic checks. Unknown envelope/data extension fields are preserved; the schema version remains explicit.
+The public structural contract is [schemas/record.schema.json](schemas/record.schema.json), also included in the installed package as `wabi_ledger.record_schema()`. Cross-record graph, artifact-integrity and evidence-scope checks are additional semantic checks. Unknown envelope/data extension fields are preserved; the schema version remains explicit.
 
 ```python
-from wabi_record import Store, make_record, ref
+from wabi_ledger import Store, make_record, ref
 
 mission = make_record(
     project_id="cube", id="REQ-MISSION", kind="requirement",
@@ -101,7 +101,7 @@ system = make_record(
           "success_criteria": {"tilt_limit": 5, "unit": "deg"}},
     links=[{"type": "derive", "target": ref(mission)}],
 )
-store = Store(".wabi_record")
+store = Store(".wabi_ledger")
 store.import_records([mission, system])
 context = store.context("cube", max_designs=20, max_evidence=50)
 ```
@@ -129,7 +129,7 @@ Development iterations may propose design changes, run bounded experiments and r
 A baseline is an explicit **human configuration-identity action** with pinned member revisions and hashes:
 
 ```sh
-wabi_record --store .wabi_record baseline --project cube --id BASE-001 --human-actor engineer --reason 'Reviewed configuration and stated evidence limits'
+wabi_ledger --store .wabi_ledger baseline --project cube --id BASE-001 --human-actor engineer --reason 'Reviewed configuration and stated evidence limits'
 ```
 
 This local CLI records the declared actor; it is not an identity-authentication service. Agents must not invoke the human operation for automatic loop decisions. Baselines do not imply hardware acceptance. A record claiming physical verification needs explicit physical-test evidence and artifact bytes; numerical or missing evidence cannot make that claim.
@@ -137,9 +137,9 @@ This local CLI records the declared actor; it is not an identity-authentication 
 ## Standard API and exchange
 
 ```sh
-wabi_record --store .wabi_record sysml export /tmp/cube-api.json --project balancing-cube
-wabi_record --store .wabi_record sysml check /tmp/cube-api.json
-wabi_record --store .wabi_record sysml serve --port 9000
+wabi_ledger --store .wabi_ledger sysml export /tmp/cube-api.json --project balancing-cube
+wabi_ledger --store .wabi_ledger sysml check /tmp/cube-api.json
+wabi_ledger --store .wabi_ledger sysml serve --port 9000
 ```
 
 The foreground API binds to `127.0.0.1`. Start with `GET /projects`, follow `defaultBranch` to `Branch.head`, then retrieve elements and relationships at that Commit. The export preserves all source revisions and includes a standard `commit_request` value for external import. See [API scope and migration](docs/en/sysml_api.md) / [日本語](docs/ja/sysml_api.md). No remote write or service startup is automatic.

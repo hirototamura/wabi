@@ -31,13 +31,13 @@ JSON の `sources` に各資料の相対パスと SHA-256 を記録していま�
 
 参考数量、CAD数量、実装を確認した数量にはそれぞれ独立したフィールドがあります。`null` は値が不明または対象外であることを示します。予備品、選択部品、締結品の未計測値を含むため、完成機の質量と調達費の合計は未確定です。BOMの承認状態は `draft` です。
 
-## Wabi Record で読み出す
+## Wabi Ledger で読み出す
 
 リポジトリのルートから既存の `Store` で版を指定して部品行を取得できます。SQLite 索引はローカルで再構築されます。
 
 ```sh
 PYTHONPATH=src python - <<'PY'
-from wabi_record import Store
+from wabi_ledger import Store
 
 store = Store('projects/balancing-cube/store')
 bom = next(
@@ -49,4 +49,4 @@ for part in bom['data']['parts']:
 PY
 ```
 
-更新時は `cube.bom.remrc.hardware` の新しい `revision` を作り、改訂元の正確な版を `derive` リンクで指定します。`wabi_record --store projects/balancing-cube/store import <records.json>` を使うと、検証済みの JSON とマニフェストが同じストアに追加されます。10月21日の `cube.bom.remrc@bom-reference-20261021-1` は [CM-04 の数値評価](../en/cube_configuration_catalogue.md) が参照する履歴です。
+更新時は `cube.bom.remrc.hardware` の新しい `revision` を作り、改訂元の正確な版を `derive` リンクで指定します。`wabi_ledger --store projects/balancing-cube/store import <records.json>` を使うと、検証済みの JSON とマニフェストが同じストアに追加されます。10月21日の `cube.bom.remrc@bom-reference-20261021-1` は [CM-04 の数値評価](../en/cube_configuration_catalogue.md) が参照する履歴です。

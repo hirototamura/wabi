@@ -4,7 +4,7 @@
 
 ```sh
 python -m pip install -e .
-wabi_record --store projects/balancing-cube/store explorer serve \
+wabi_ledger --store projects/balancing-cube/store explorer serve \
   --model-revision requirements-review-20261115-3
 ```
 
@@ -22,16 +22,16 @@ The server binds to loopback and serves only the generated view. Browser drafts
 remain in browser storage, scoped to the model and local origin.
 
 
-Wabi Record owns the requirements explorer source and its data projection. The
+Wabi Ledger owns the requirements explorer source and its data projection. The
 original local prototype was migrated from commit
 `d5bcc0c70be1f7b190fbe8368c90e5eec4ac75bf`. The maintained assets are packaged
-under `src/wabi_record/explorer_assets/`. Generated pages and model data stay out of Git.
+under `src/wabi_ledger/explorer_assets/`. Generated pages and model data stay out of Git.
 
 Build the reviewed Cube view from the source checkout:
 
 ```sh
 python -m pip install -e .
-wabi_record --store projects/balancing-cube/store explorer build \
+wabi_ledger --store projects/balancing-cube/store explorer build \
   projects/balancing-cube/explorer --model-revision requirements-review-20261115-3
 python -m http.server 8791 --bind 127.0.0.1 \
   --directory projects/balancing-cube/explorer
@@ -60,13 +60,13 @@ model digest. Exported review packets include the exact model and snapshot
 references. The explorer cannot approve requirements, import records or change
 a baseline. Human decisions still enter the versioned record workflow.
 
-The graph presents the existing Wabi Record record relationships. Use
-[`wabi_record sysml`](sysml_api.md) for the documented OMG Systems Modeling API
+The graph presents the existing Wabi Ledger record relationships. Use
+[`wabi_ledger sysml`](sysml_api.md) for the documented OMG Systems Modeling API
 boundary. The explorer is not an additional SysML language implementation.
 
 ECLSS and scrubber comparison panels are optional. To include the explicitly
 selected Engineering Agents scenario files, install `.[explorer]` and pass
 `--engineering-agents-root /path/to/engineering_agents`. Their source hashes are
-recorded. These scenario contracts are not reviewed Wabi Record requirements.
+recorded. These scenario contracts are not reviewed Wabi Ledger requirements.
 
 [System model](system_model.md) · [Dataset retrieval](dataset_storage.md)
